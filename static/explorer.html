@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrendTrack — Shop Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --border-soft: #f1f3f5;
+      --text: #111827;
+      --text-2: #374151;
+      --muted: #6b7280;
+      --muted-2: #9ca3af;
+      --lime: #8afd3a;
+      --green: #16a34a;
+      --green-deep: #15803d;
+      --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --blue: #2563eb;
+      --red: #dc2626;
+      --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+      --shadow-sm: 0 2px 6px rgba(17, 24, 39, 0.04), 0 1px 2px rgba(17, 24, 39, 0.03);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* ============================================================
+       RAIL 1: SLIM ICON RAIL (68px — Crisp & Balanced)
+       ============================================================ */
+    .icon-rail {
+      width: 68px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 8px;
+      gap: 8px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 20;
+    }
+    .tt-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #0f1115;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+    .rail-btn {
+      width: 54px;
+      padding: 9px 4px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.14s, color 0.14s;
+    }
+    .rail-btn:hover { background: #f3f4f6; color: var(--text); }
+    .rail-btn.active { background: #f3f4f6; color: var(--text); font-weight: 600; }
+
+    /* ============================================================
+       RAIL 2: SHOP SUB-SIDEBAR (228px — Readable TrendTrack Image 3)
+       ============================================================ */
+    .sub-sidebar {
+      width: 228px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      gap: 4px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .back-shops {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-2);
+      text-decoration: none;
+    }
+    .back-shops:hover { color: var(--text); }
+    .sub-group-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-2);
+      padding: 16px 10px 6px;
+    }
+    .sub-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-2);
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      transition: background 0.12s, color 0.12s;
+    }
+    .sub-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .sub-nav:hover { background: #f3f4f6; color: var(--text); }
+    .sub-nav.active { background: #f3f4f6; color: var(--text); font-weight: 600; }
+    .sub-nav-count {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sub-nav-count .slash { color: var(--muted-2); font-weight: 400; }
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .sidebar-bottom {
+      margin-top: auto;
+      padding-top: 14px;
+    }
+    .plan-pill-btn {
+      width: 100%;
+      background: #15803d;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .plan-caption {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 7px;
+    }
+
+    /* ============================================================
+       MAIN WORKSPACE — FULL WIDTH 100% (ZERO EMPTY RIGHT MARGIN!)
+       ============================================================ */
+    .main {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 28px 40px;
+      gap: 20px;
+    }
+
+    /* Top Shop Identity & Action Bar */
+    .shop-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .shop-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .shop-logo-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
+    }
+    .shop-logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 5px;
+    }
+    .shop-title-group { display: flex; flex-direction: column; gap: 2px; }
+    .shop-title-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .shop-domain-line {
+      font-size: 13.5px;
+      color: var(--muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .shop-domain-line:hover { color: var(--text); }
+
+    .btn {
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.14s ease;
+    }
+    .btn:hover { background: #f3f4f6; color: var(--text); border-color: #d1d5db; }
+    .btn-icon { width: 38px; padding: 0; justify-content: center; }
+    .btn-green {
+      background: #15803d;
+      color: #ffffff;
+      border-color: #15803d;
+      font-weight: 600;
+    }
+    .btn-green:hover { background: #166534; border-color: #166534; color: #ffffff; }
+
+    .right-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .domain-search-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      height: 38px;
+      padding: 0 6px 0 12px;
+      gap: 8px;
+      width: 320px;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .domain-search-wrap:focus-within {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+    }
+    .domain-search-wrap input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      width: 100%;
+    }
+    .search-go-btn {
+      height: 28px;
+      padding: 0 12px;
+      border: none;
+      background: #111827;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .search-go-btn:hover { background: #1f2937; }
+
+    /* Calibration Bar */
+    .calib-bar {
+      display: none;
+      align-items: center;
+      gap: 16px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      flex-wrap: wrap;
+    }
+    .calib-bar.open { display: flex; }
+    .calib-field { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #166534; }
+    .calib-input {
+      width: 120px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid #86efac;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    /* Clean Metadata Strip (Exact Image 3) */
+    .meta-bar {
+      display: flex;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 44px;
+      padding: 4px 2px;
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 6px; }
+    .meta-lbl {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .meta-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 24px;
+    }
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .icon-link:hover { transform: translateY(-1px); opacity: 0.85; }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 100%;
+    }
+    @media (max-width: 1180px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title-muted { color: var(--muted); font-weight: 500; }
+
+    /* Traffic & Sales Tabs (Generous readable numbers) */
+    .ts-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .ts-tab {
+      padding: 4px 12px 14px 2px;
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -1px;
+      transition: border-color 0.15s;
+    }
+    .ts-tab.active-green { border-bottom-color: #22c55e; }
+    .ts-tab.active-blue { border-bottom-color: #2563eb; }
+    .ts-tab-lbl {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ts-tab-num {
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-top: 5px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .delta-neg { font-size: 13.5px; font-weight: 600; color: var(--red); }
+    .delta-pos { font-size: 13.5px; font-weight: 600; color: var(--green); }
+    .sub-metric { font-size: 14px; font-weight: 500; color: var(--muted); }
+
+    /* Country Chips */
+    .country-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .country-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px 4px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+    .country-chip img {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* Advertising Card Header Pills */
+    .ad-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ad-pill {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.12s;
+    }
+    .ad-pill:hover { background: #f3f4f6; }
+    .ad-pill.active { background: #f3f4f6; border-color: #d1d5db; color: var(--text); }
+
+    .domain-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fafafa;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+      text-decoration: none;
+    }
+    .domain-pill img { width: 18px; height: 18px; border-radius: 50%; object-fit: contain; }
+
+    .ad-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .ad-stat {
+      padding: 4px 12px 14px 2px;
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -1px;
+    }
+    .ad-stat.active-purple { border-bottom-color: var(--purple); }
+    .ad-stat-lbl { font-size: 13px; font-weight: 500; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .ad-stat-val { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-top: 5px; display: flex; align-items: baseline; gap: 6px; }
+    .spend-tag { display: inline-flex; align-items: baseline; gap: 6px; color: #15803d; font-weight: 700; }
+
+    /* Bottom Products & Apps Row */
+    .grid-bottom {
+      display: grid;
+      grid-template-columns: 1.75fr 1fr;
+      gap: 20px;
+      width: 100%;
+    }
+    @media (max-width: 1180px) { .grid-bottom { grid-template-columns: 1fr; } }
+
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 16px;
+    }
+    .prod-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+    }
+    .prod-card:hover { border-color: #9ca3af; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(17, 24, 39, 0.06); }
+    .prod-img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #f9fafb;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .prod-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s; }
+    .prod-card:hover .prod-img-box img { transform: scale(1.04); }
+    .prod-info { padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; }
+    .prod-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 38px;
+    }
+    .prod-price-line { display: flex; align-items: baseline; justify-content: space-between; margin-top: 2px; }
+    .prod-price { font-size: 15px; font-weight: 700; color: var(--text); }
+    .prod-old { font-size: 12px; color: var(--muted-2); text-decoration: line-through; margin-left: 5px; }
+
+    /* Apps List (Exact Image 3 clean white bordered brand squares) */
+    .app-list { display: flex; flex-direction: column; gap: 10px; }
+    .app-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      text-decoration: none;
+      color: var(--text);
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .app-item:hover { background: #f9fafb; border-color: var(--border); }
+    .app-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .app-logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
+    }
+    .app-title { font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-cats { font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+    /* Similar Shops & Brandback Timeline */
+    .sim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .sim-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s, box-shadow 0.14s;
+    }
+    .sim-card:hover { border-color: #16a34a; background: #fbfdfb; box-shadow: var(--shadow-sm); }
+    .sim-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sim-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .sim-logo { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border); object-fit: contain; padding: 3px; background: #fff; flex-shrink: 0; }
+    .rev-chip { font-size: 12.5px; font-weight: 700; color: #15803d; background: var(--green-soft); border: 1px solid var(--green-border); padding: 3px 10px; border-radius: 999px; flex-shrink: 0; }
+
+    .timeline-list { display: flex; flex-direction: column; gap: 10px; }
+    .timeline-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #fafafa;
+    }
+    .tag-soft {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--purple-soft);
+      color: #6d28d9;
+    }
+  </style>
+</head>
+<body>
+  <!-- RAIL 1: Slim Icon Navigation Rail -->
+  <nav class="icon-rail">
+    <a href="/" class="tt-mark" title="TrendTrack Enterprise">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 6h14v3.4h-5.2V19h-3.6V9.4H5V6z" fill="#8AFD3A"/></svg>
+    </a>
+    <a href="/" class="rail-btn" title="Winner Hunter Home">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </a>
+    <button class="rail-btn active" onclick="scrollToSection('secOverview')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>Explorer</span>
+    </button>
+    <button class="rail-btn" onclick="scrollToSection('secBrandtracker')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+      <span>Tracker</span>
+    </button>
+    <button class="rail-btn" onclick="scrollToSection('secSimilar')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      <span>Similar</span>
+    </button>
+  </nav>
+
+  <!-- RAIL 2: Shop Sub-Sidebar -->
+  <aside class="sub-sidebar">
+    <a href="/" class="back-shops">
+      <span style="display:inline-flex;align-items:center;gap:7px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        Shops
+      </span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="17" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>
+    </a>
+
+    <button class="sub-nav" onclick="scrollToSection('secBrandback', this)">
+      <span class="sub-nav-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Brandback Machine
+      </span>
+    </button>
+    <button class="sub-nav active" onclick="scrollToSection('secOverview', this)">
+      <span class="sub-nav-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        Overview
+      </span>
+    </button>
+    <button class="sub-nav" onclick="scrollToSection('secBrandback', this)">
+      <span class="sub-nav-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+        Calendar
+      </span>
+    </button>
+    <button class="sub-nav" onclick="scrollToSection('secSimilar', this)">
+      <span class="sub-nav-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Similar Shops
+      </span>
+      <span id="sideSimCount" class="sub-nav-count num">6</span>
+    </button>
+    <button class="sub-nav" onclick="scrollToSection('secProducts', this)">
+      <span class="sub-nav-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" x2="7.01" y1="7" y2="7"/></svg>
+        Products
+      </span>
+      <span id="sideProdCount" class="sub-nav-count num">0</span>
+    </button>
+
+    <div class="sub-group-label">Advertising</div>
+    <a id="sideMetaLink" target="_blank" class="sub-nav">
+      <span class="sub-nav-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.9 7.5c-2.3 0-3.9 2.2-3.9 4.8 0 2.7 1.6 4.7 3.7 4.7 1.7 0 2.9-1.1 4.4-3.6l.9-1.5.9 1.5c1.5 2.5 2.7 3.6 4.4 3.6 2.1 0 3.7-2 3.7-4.7 0-2.6-1.6-4.8-3.9-4.8-1.7 0-2.9 1.2-4.2 3.3l-.9 1.5-.9-1.5C9.8 8.7 8.6 7.5 6.9 7.5Z" stroke="#0668E1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Meta
+      </span>
+      <span id="sideMetaCount" class="sub-nav-count num"><span class="dot-live"></span> 0</span>
+    </a>
+    <a id="sideGoogleLink" target="_blank" class="sub-nav">
+      <span class="sub-nav-left">
+        <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/></svg>
+        Google
+      </span>
+      <span id="sideGoogleCount" class="sub-nav-count num"><span class="dot-live"></span> 0</span>
+    </a>
+    <a id="sideTiktokLink" target="_blank" class="sub-nav">
+      <span class="sub-nav-left">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="#111827"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        TikTok
+      </span>
+      <span id="sideTiktokCount" class="sub-nav-count num">0</span>
+    </a>
+
+    <div class="sub-group-label">Folders</div>
+    <button class="sub-nav" onclick="scrollToSection('secBrandtracker', this)">
+      <span class="sub-nav-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+        Brandtracker
+      </span>
+      <span id="sideSavedCount" class="sub-nav-count num">0</span>
+    </button>
+
+    <div class="sub-group-label">Quick Switch</div>
+    <button class="sub-nav" onclick="loadDomain('nillkin.com')"><span class="sub-nav-left">nillkin.com</span></button>
+    <button class="sub-nav" onclick="loadDomain('adamschart.org')"><span class="sub-nav-left">adamschart.org</span></button>
+    <button class="sub-nav" onclick="loadDomain('biblehistorychart.com')"><span class="sub-nav-left">biblehistorychart.com</span></button>
+
+    <div class="sidebar-bottom">
+      <div class="plan-pill-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        Enterprise Unlocked
+      </div>
+      <div class="plan-caption">Access to all shop data unlocked</div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE (FULL 100% WIDTH) -->
+  <main class="main">
+    <!-- Top Header Row -->
+    <section id="secOverview" class="shop-topbar">
+      <div class="shop-identity">
+        <div class="shop-logo-ring">
+          <img id="shopFavicon" src="https://www.google.com/s2/favicons?domain=nillkin.com&sz=128" alt="logo" />
+        </div>
+        <div class="shop-title-group">
+          <div class="shop-title-line">
+            <span id="shopBrand">Loading...</span>
+            <span id="platformIconWrap" title="Platform"></span>
+          </div>
+          <a id="shopDomainLink" href="#" target="_blank" class="shop-domain-line">
+            <span id="shopDomainText">—</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            <span id="shopCreatedText" style="margin-left:6px;color:#6b7280;"></span>
+            <span id="shopThemeText" style="margin-left:6px;font-weight:600;color:#1f2937;"></span>
+          </a>
+        </div>
+        <button id="btnBookmarkIcon" class="btn btn-icon" onclick="toggleBrandtrackerCurrent()" title="Save to Brandtracker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        </button>
+        <button id="btnAddBrandtracker" class="btn btn-green" onclick="toggleBrandtrackerCurrent()">
+          Add Brandtracker
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+        </button>
+      </div>
+
+      <div class="right-actions">
+        <div class="domain-search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="domainInput" placeholder="Search any store domain..." />
+          <button class="search-go-btn" onclick="loadDomain()">Inspect</button>
+        </div>
+        <button class="btn" onclick="toggleCalibrateBar()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+          Calibrate
+        </button>
+        <button class="btn" onclick="copyExplorerLink()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Copy link
+        </button>
+        <button class="btn" onclick="pushCurrentToHunter()" title="Save to Winner Hunter">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Save
+        </button>
+      </div>
+    </section>
+
+    <!-- Calibration Drawer -->
+    <div id="calibBar" class="calib-bar">
+      <div class="calib-field"><span>Monthly Visits</span><input id="inpCalibVisits" type="number" class="calib-input" /></div>
+      <div class="calib-field"><span>AOV ($)</span><input id="inpCalibAov" type="number" step="0.5" class="calib-input" /></div>
+      <div class="calib-field"><span>CVR (%)</span><input id="inpCalibCvr" type="number" step="0.1" class="calib-input" /></div>
+      <button class="btn btn-green" onclick="applyCalibration()">Recalculate</button>
+      <button class="btn" onclick="resetCalibration()">Reset</button>
+      <span id="statusBanner" style="margin-left:auto;font-size:13px;font-weight:600;color:#15803d;"></span>
+    </div>
+
+    <!-- Clean Metadata Strip -->
+    <section class="meta-bar">
+      <div class="meta-item">
+        <span class="meta-lbl">Niche</span>
+        <span id="metaNiche" class="meta-val">—</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-lbl">Social Media</span>
+        <div id="metaSocials" class="meta-val">—</div>
+      </div>
+      <div class="meta-item">
+        <span class="meta-lbl">
+          Trustpilot
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </span>
+        <a id="metaTrustpilot" href="#" target="_blank" class="meta-val" style="text-decoration:none;">—</a>
+      </div>
+      <div class="meta-item">
+        <span class="meta-lbl">Pixels</span>
+        <div id="metaPixels" class="meta-val">—</div>
+      </div>
+      <div class="meta-item">
+        <span class="meta-lbl">Market</span>
+        <span id="metaCountry" class="meta-val">—</span>
+      </div>
+    </section>
+
+    <!-- Middle 2-Column Analytics Row (Traffic & Sales + Multi-Platform Advertising) -->
+    <section class="grid-2">
+      <!-- Traffic & Sales -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Traffic &amp; sales
+          </div>
+          <span id="aovBadge" style="font-size:12.5px;color:var(--muted);font-weight:500;">Last 6 months</span>
+        </div>
+
+        <div class="ts-tabs">
+          <div id="tabTraffic" class="ts-tab active-green" onclick="switchTrafficChart('traffic')">
+            <div class="ts-tab-lbl"><span class="dot-live"></span> Visitors</div>
+            <div class="ts-tab-num num">
+              <span id="valVisits">—</span>
+              <span id="valVisitsDelta" class="delta-neg">—</span>
+            </div>
+          </div>
+          <div id="tabRevenue" class="ts-tab" onclick="switchTrafficChart('revenue')">
+            <div class="ts-tab-lbl"><span class="dot-live" style="background:#2563eb;"></span> Revenue</div>
+            <div class="ts-tab-num num">
+              <span id="valRevenue">—</span>
+              <span id="valDailyRevenue" class="sub-metric">—/day</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="trafficChartBox" style="width:100%;height:245px;"></div>
+
+        <div class="country-strip">
+          <span>Visitors by country</span>
+          <div id="countriesBox" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- Advertising -->
+      <div class="card">
+        <div class="card-head">
+          <div class="ad-pills">
+            <button id="btnPlatMeta" class="ad-pill active" onclick="switchAdPlatform('meta')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.9 7.5c-2.3 0-3.9 2.2-3.9 4.8 0 2.7 1.6 4.7 3.7 4.7 1.7 0 2.9-1.1 4.4-3.6l.9-1.5.9 1.5c1.5 2.5 2.7 3.6 4.4 3.6 2.1 0 3.7-2 3.7-4.7 0-2.6-1.6-4.8-3.9-4.8-1.7 0-2.9 1.2-4.2 3.3l-.9 1.5-.9-1.5C9.8 8.7 8.6 7.5 6.9 7.5Z" stroke="#0668E1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="dot-live"></span>
+              <span id="pillMetaCount" class="num">0</span>
+            </button>
+            <button id="btnPlatTiktok" class="ad-pill" onclick="switchAdPlatform('tiktok')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#111827"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              <span id="pillTiktokCount" class="num">0</span>
+            </button>
+            <button id="btnPlatGoogle" class="ad-pill" onclick="switchAdPlatform('google')">
+              <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/></svg>
+              <span class="dot-live"></span>
+              <span id="pillGoogleCount" class="num">0</span>
+            </button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <a id="adDomainPill" href="#" target="_blank" class="domain-pill">
+              <img id="adDomainLogo" src="https://www.google.com/s2/favicons?domain=nillkin.com&sz=64" alt="logo" />
+              <span id="adDomainText">nillkin.com</span>
+            </a>
+            <a id="btnOpenAdLib" href="#" target="_blank" class="btn" style="height:34px;font-size:12.5px;">
+              Ad Library
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="ad-stats-row">
+          <div class="ad-stat active-purple">
+            <div class="ad-stat-lbl">Active Ads</div>
+            <div id="valActiveAds" class="ad-stat-val num"><span class="dot-live"></span> 0</div>
+          </div>
+          <div class="ad-stat">
+            <div class="ad-stat-lbl">Ads Launched</div>
+            <div id="valAdsLaunched" class="ad-stat-val num">0</div>
+          </div>
+          <div class="ad-stat">
+            <div class="ad-stat-lbl">Spend (Est.)</div>
+            <div id="valAdSpend" class="ad-stat-val num spend-tag">$0/mo</div>
+          </div>
+        </div>
+
+        <div id="adsChartBox" style="width:100%;height:245px;"></div>
+
+        <div class="country-strip">
+          <span>Target markets</span>
+          <div id="adTargetsBox" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Row: Products & Apps -->
+    <section id="secProducts" class="grid-bottom">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" x2="7.01" y1="7" y2="7"/></svg>
+            Products <span id="prodTotalCount" class="card-title-muted num">0</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input id="prodSearchInput" class="btn" style="width:180px;cursor:text;padding:0 12px;" placeholder="Filter products..." oninput="renderProductsFiltered()" />
+            <select id="prodSortSelect" class="btn" onchange="renderProductsFiltered()">
+              <option value="bestsellers">Best Sellers</option>
+              <option value="newest">Last Launched</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="price_asc">Price: Low to High</option>
+            </select>
+            <button class="btn" onclick="exportExplorerCsv()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              Export CSV
+            </button>
+          </div>
+        </div>
+        <div id="productsGrid" class="prod-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            Apps <span id="appsTotalCount" class="card-title-muted num">(0)</span>
+          </div>
+        </div>
+        <div id="appsList" class="app-list"></div>
+      </div>
+    </section>
+
+    <!-- Similar Shops & Brandback Machine -->
+    <section class="grid-2">
+      <div id="secSimilar" class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Similar Shops
+          </div>
+        </div>
+        <div id="similarShopsGrid" class="sim-grid"></div>
+      </div>
+
+      <div id="secBrandback" class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Brandback Machine &amp; Calendar
+          </div>
+          <a id="waybackLink" href="#" target="_blank" class="btn" style="height:32px;font-size:12.5px;">Wayback Archive</a>
+        </div>
+        <div id="brandbackList" class="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- Brandtracker Saved Stores -->
+    <section id="secBrandtracker" class="card">
+      <div class="card-head">
+        <div class="card-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          Brandtracker — Tracked Stores
+        </div>
+      </div>
+      <div id="brandtrackerGrid" class="sim-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    let currentReport = null;
+    let activeTrafficMode = "traffic";
+    let activeAdPlat = "meta";
+
+    const BRAND_SVGS = {
+      shopify: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M19.5 6.5 18 20.5 6 22 4.5 7.5 19.5 6.5Z" fill="#95BF47"/><path d="M15 6.8V5.5a3 3 0 0 0-6 0v1.5" stroke="#5E8E3E" stroke-width="1.8" stroke-linecap="round"/><path d="M13.5 11.2c-.4-.2-.9-.3-1.4-.3-.9 0-1.5.4-1.5 1 0 .7.7.9 1.5 1.2 1.1.4 1.8.9 1.8 2 0 1.3-1 2.1-2.6 2.1-.9 0-1.7-.2-2.2-.6l.4-1.1c.5.3 1.1.5 1.7.5.8 0 1.3-.3 1.3-.9 0-.6-.5-.9-1.4-1.2-1.1-.4-1.8-.9-1.8-2 0-1.2 1-2.1 2.5-2.1.8 0 1.4.2 1.9.4l-.2 1Z" fill="#fff"/></svg>`,
+      facebook: `<svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1877F2"/><path d="M15.4 12.8l.4-2.6h-2.5V8.5c0-.7.3-1.4 1.5-1.4h1.1V4.9s-1-.2-2-.2c-2 0-3.3 1.2-3.3 3.4v2.1H8.4v2.6h2.2V19h2.7v-6.2h2.1z" fill="#fff"/></svg>`,
+      instagram: `<svg width="20" height="20" viewBox="0 0 24 24"><defs><linearGradient id="igGrad" x1="0" y1="24" x2="24" y2="0"><stop offset="0%" stop-color="#feda75"/><stop offset="45%" stop-color="#fa7e1e"/><stop offset="70%" stop-color="#d62976"/><stop offset="100%" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igGrad)"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg>`,
+      tiktok: `<svg width="20" height="20" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#111827"/><path d="M16.6 8.3a3.5 3.5 0 0 1-2.6-2.9V5h-2.2v9.4a1.9 1.9 0 1 1-1.4-1.8V10.3a4.1 4.1 0 1 0 3.6 4.1V9.7a5.6 5.6 0 0 0 3.2 1V8.5c-.2 0-.4-.1-.6-.2z" fill="#fff"/></svg>`,
+      youtube: `<svg width="20" height="20" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="4.2" fill="#FF0000"/><polygon points="10,9 15.8,12 10,15" fill="#fff"/></svg>`,
+      pinterest: `<svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#E60023"/><path d="M12.2 6.8c-3 0-4.7 2-4.7 4.2 0 1.1.6 2.2 1.5 2.5.1.1.2 0 .3-.2l.2-.8c0-.1 0-.2-.1-.3-.3-.4-.5-1-.5-1.6 0-1.6 1.2-3 3.1-3 1.7 0 2.7 1.1 2.7 2.6 0 1.9-.9 3.3-2.2 3.3-.7 0-1.2-.6-1-1.3.2-.8.6-1.7.6-2.3 0-.5-.3-1-.9-1-.7 0-1.3.7-1.3 1.7 0 .6.2 1 .2 1l-.9 3.6c-.2.9-.1 2.1 0 2.2.1 0 .2 0 .3-.1.1-.2 1.1-1.4 1.4-2.5l.4-1.6c.3.5 1.1.9 1.9.9 2.5 0 4.2-2.2 4.2-5 0-2.4-2-4.3-4.9-4.3z" fill="#fff"/></svg>`,
+      twitter: `<svg width="20" height="20" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#111827"/><path d="M16.9 6h2.1l-4.6 5.3L19.8 18h-4.2l-3.3-4.3L8.5 18H6.4l4.9-5.6L6.2 6h4.3l3 3.9L16.9 6z" fill="#fff"/></svg>`,
+      meta_px: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6.9 7.5c-2.3 0-3.9 2.2-3.9 4.8 0 2.7 1.6 4.7 3.7 4.7 1.7 0 2.9-1.1 4.4-3.6l.9-1.5.9 1.5c1.5 2.5 2.7 3.6 4.4 3.6 2.1 0 3.7-2 3.7-4.7 0-2.6-1.6-4.8-3.9-4.8-1.7 0-2.9 1.2-4.2 3.3l-.9 1.5-.9-1.5C9.8 8.7 8.6 7.5 6.9 7.5Z" stroke="#0668E1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      ga_px: `<svg width="19" height="19" viewBox="0 0 24 24"><rect x="16" y="4" width="4" height="16" rx="2" fill="#F9AB00"/><rect x="10" y="10" width="4" height="10" rx="2" fill="#E37400"/><circle cx="6" cy="18" r="2.2" fill="#E37400"/></svg>`,
+      gads_px: `<svg width="19" height="19" viewBox="0 0 24 24"><path d="M4.5 18.5 11.2 6.2a2.2 2.2 0 0 1 3.8 2.2L8.3 20.6a2.2 2.2 0 0 1-3.8-2.1z" fill="#FBBC04"/><path d="M19.5 18.5 12.8 6.2a2.2 2.2 0 0 0-3.8 2.2l6.7 12.2a2.2 2.2 0 0 0 3.8-2.1z" fill="#4285F4"/><circle cx="6.4" cy="18.6" r="2.3" fill="#34A853"/></svg>`,
+      clarity_px: `<svg width="19" height="19" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="#F25022"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="#7FBA00"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="#00A4EF"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="#FFB900"/></svg>`,
+      klaviyo_px: `<svg width="19" height="19" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#111827"/><path d="M18 16H6V8h12l-3.6 4L18 16z" fill="#fff"/></svg>`,
+    };
+
+    function getAuthenticAppLogo(appName) {
+      const n = String(appName || "").toLowerCase();
+      if (n.includes("judge")) {
+        return `<svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#339999"/><polygon points="12,5 14.2,9.6 19.2,10.2 15.5,13.6 16.5,18.5 12,16.1 7.5,18.5 8.5,13.6 4.8,10.2 9.8,9.6" fill="#fff"/></svg>`;
+      }
+      if (n.includes("tiktok")) return BRAND_SVGS.tiktok;
+      if (n.includes("facebook") || n.includes("meta")) return BRAND_SVGS.meta_px;
+      if (n.includes("simprosys") || n.includes("google shopping")) {
+        return `<svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#1d4ed8"/><path d="M7 10h10l-1 8H8l-1-8Z" fill="#fff"/><path d="M9.5 10V8a2.5 2.5 0 0 1 5 0v2" stroke="#fff" stroke-width="1.8" fill="none"/></svg>`;
+      }
+      if (n.includes("omnisend")) {
+        return `<svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#047857"/><circle cx="12" cy="12" r="5.5" stroke="#fff" stroke-width="2.4" fill="none"/></svg>`;
+      }
+      if (n.includes("klaviyo")) return BRAND_SVGS.klaviyo_px;
+      if (n.includes("instafeed") || n.includes("instagram")) return BRAND_SVGS.instagram;
+      if (n.includes("aftership") || n.includes("track")) {
+        return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`;
+      }
+      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`;
+    }
+
+    function proxyImg(url, fallbackDomain = "") {
+      if (!url) {
+        return fallbackDomain
+          ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(fallbackDomain)}&sz=128`
+          : "https://archive.org/services/img/synchronological00adam";
+      }
+      if (url.startsWith("/api/img-proxy") || url.includes("flagcdn.com") || url.includes("google.com/s2/favicons")) {
+        return url;
+      }
+      return `/api/img-proxy?url=${encodeURIComponent(url)}`;
+    }
+
+    function fmtAxis(v) {
+      if (v >= 1e6) return (v / 1e6).toFixed(1) + "M";
+      if (v >= 1e3) return Math.round(v / 1e3) + "K";
+      return String(Math.round(v));
+    }
+
+    function getBrandtrackerList() {
+      try { return JSON.parse(localStorage.getItem("tt_brandtracker_stores") || "[]"); } catch { return []; }
+    }
+    function saveBrandtrackerList(list) {
+      localStorage.setItem("tt_brandtracker_stores", JSON.stringify(list));
+      renderBrandtrackerSection();
+    }
+    function toggleBrandtrackerCurrent() {
+      if (!currentReport) return;
+      const list = getBrandtrackerList();
+      const idx = list.findIndex((x) => x.domain === currentReport.domain);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.unshift({
+        domain: currentReport.domain,
+        brand_name: currentReport.store.brand_name,
+        favicon: currentReport.store.favicon,
+        niche: currentReport.store.niche,
+        monthly_visits_fmt: currentReport.traffic.monthly_visits_fmt,
+        est_monthly_revenue_fmt: currentReport.revenue.est_monthly_revenue_fmt,
+        active_ads: currentReport.advertising.total_active_ads || currentReport.advertising.meta.active_ads,
+      });
+      saveBrandtrackerList(list);
+      updateBrandtrackerButton();
+    }
+    function updateBrandtrackerButton() {
+      if (!currentReport) return;
+      const list = getBrandtrackerList();
+      const exists = list.some((x) => x.domain === currentReport.domain);
+      const btn = document.getElementById("btnAddBrandtracker");
+      btn.innerHTML = exists
+        ? `Tracked <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>`
+        : `Add Brandtracker <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>`;
+      document.getElementById("sideSavedCount").textContent = list.length;
+    }
+
+    function renderBrandtrackerSection() {
+      const list = getBrandtrackerList();
+      document.getElementById("sideSavedCount").textContent = list.length;
+      const box = document.getElementById("brandtrackerGrid");
+      if (!list.length) {
+        box.innerHTML = `<div style="color:#6b7280;font-size:13.5px;">No tracked stores yet. Click "Add Brandtracker" at the top to follow a store.</div>`;
+        return;
+      }
+      box.innerHTML = list.map((s) => `
+        <div class="sim-card" onclick="loadDomain('${s.domain}')">
+          <div class="sim-top">
+            <div class="sim-brand">
+              <img class="sim-logo" src="${proxyImg(s.favicon, s.domain)}" onerror="this.src='https://www.google.com/s2/favicons?domain=${s.domain}&sz=128'" alt="${s.domain}" />
+              <strong style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.brand_name}</strong>
+            </div>
+            <span class="rev-chip num">${s.est_monthly_revenue_fmt}/mo</span>
+          </div>
+          <div style="font-size:12.5px;color:#6b7280;">${s.domain} · ${s.niche}</div>
+          <div style="font-size:13px;font-weight:600;color:#374151;" class="num">${s.monthly_visits_fmt} visits · ${s.active_ads} active ads</div>
+        </div>
+      `).join("");
+    }
+
+    function scrollToSection(secId, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll(".sub-sidebar .sub-nav").forEach((b) => b.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
+      const el = document.getElementById(secId);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderAreaChartSVG(containerId, values, labels, monthNames, colorHex, fillId, isCurrency = false) {
+      const box = document.getElementById(containerId);
+      if (!values || !values.length) { box.innerHTML = ""; return; }
+      const w = 620, h = 235, padL = 50, padR = 26, padT = 30, padB = 30;
+      const maxV = Math.max(...values, 1) * 1.18;
+      const stepX = (w - padL - padR) / Math.max(1, values.length - 1);
+
+      const gridLines = [0, 0.25, 0.5, 0.75, 1.0].map((ratio) => {
+        const y = padT + (h - padT - padB) * (1 - ratio);
+        const tickVal = maxV * ratio;
+        const tickText = isCurrency ? "$" + fmtAxis(tickVal) : fmtAxis(tickVal);
+        return `
+          <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#f1f3f5" stroke-width="1"/>
+          <text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="11.5" fill="#9ca3af">${tickText}</text>
+        `;
+      }).join("");
+
+      const pts = values.map((v, i) => ({
+        x: padL + i * stepX,
+        y: padT + (h - padT - padB) * (1 - v / maxV),
+        v,
+        label: labels[i] ?? String(v),
+        m: monthNames[i] || "",
+      }));
+
+      let d = `M ${pts[0].x} ${pts[0].y}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const cx = (pts[i].x + pts[i + 1].x) / 2;
+        d += ` C ${cx} ${pts[i].y}, ${cx} ${pts[i + 1].y}, ${pts[i + 1].x} ${pts[i + 1].y}`;
+      }
+      const areaD = `${d} L ${pts[pts.length - 1].x} ${h - padB} L ${pts[0].x} ${h - padB} Z`;
+
+      const dots = pts.map((p) => `
+        <g style="cursor:pointer;">
+          <title>${p.m || "Point"}: ${p.label || p.v}</title>
+          <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#ffffff" stroke="${colorHex}" stroke-width="2.4"/>
+          ${p.label ? `<text x="${p.x}" y="${p.y - 11}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#374151">${p.label}</text>` : ""}
+          ${p.m ? `<text x="${p.x}" y="${h - 7}" text-anchor="middle" font-size="12" fill="#6b7280">${p.m}</text>` : ""}
+        </g>
+      `).join("");
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:100%;overflow:visible;">
+          <defs>
+            <linearGradient id="${fillId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${colorHex}" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="${colorHex}" stop-opacity="0.01"/>
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          <path d="${areaD}" fill="url(#${fillId})"/>
+          <path d="${d}" fill="none" stroke="${colorHex}" stroke-width="2.5" stroke-linecap="round"/>
+          ${dots}
+        </svg>
+      `;
+    }
+
+    function switchTrafficChart(mode) {
+      activeTrafficMode = mode;
+      document.getElementById("tabTraffic").className = "ts-tab" + (mode === "traffic" ? " active-green" : "");
+      document.getElementById("tabRevenue").className = "ts-tab" + (mode === "revenue" ? " active-blue" : "");
+      if (!currentReport) return;
+      if (mode === "traffic") {
+        renderAreaChartSVG("trafficChartBox", currentReport.traffic.monthly_series, currentReport.traffic.monthly_series_fmt, currentReport.traffic.months, "#22c55e", "gradGreen", false);
+      } else {
+        renderAreaChartSVG("trafficChartBox", currentReport.revenue.monthly_series, currentReport.revenue.monthly_series_fmt, currentReport.revenue.months, "#2563eb", "gradBlue", true);
+      }
+    }
+
+    function switchAdPlatform(plat) {
+      activeAdPlat = plat;
+      ["meta", "tiktok", "google"].forEach((k) => {
+        document.getElementById("btnPlat" + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle("active", k === plat);
+      });
+      if (!currentReport) return;
+      const ad = currentReport.advertising[plat];
+      document.getElementById("valActiveAds").innerHTML = `<span class="dot-live"></span> ${ad.active_ads} <span style="font-size:15px;color:#9ca3af;font-weight:500;">/ ${ad.total_ads}</span>`;
+      document.getElementById("valAdsLaunched").textContent = ad.ads_launched_30d;
+      document.getElementById("valAdSpend").innerHTML = `${ad.est_monthly_spend_fmt}/mo <span style="font-size:12.5px;font-weight:500;color:#6b7280;">(${ad.est_daily_spend_fmt})</span>`;
+      document.getElementById("btnOpenAdLib").href = ad.library_url;
+      renderAreaChartSVG(
+        "adsChartBox",
+        ad.series,
+        ad.series.map((v, i) => (i === 1 || i === 5 || i === 8 || i === ad.series.length - 1 ? String(v) : "")),
+        currentReport.advertising.series_labels,
+        "#7c3aed",
+        "gradPurple",
+        false
+      );
+    }
+
+    function renderProductsFiltered() {
+      if (!currentReport) return;
+      const s = currentReport.store;
+      const q = (document.getElementById("prodSearchInput").value || "").toLowerCase().trim();
+      const sortMode = document.getElementById("prodSortSelect").value;
+      let list = [...(currentReport.products || [])];
+      if (q) list = list.filter((p) => (p.title || "").toLowerCase().includes(q));
+      if (sortMode === "newest") list.sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+      else if (sortMode === "price_desc") list.sort((a, b) => parseFloat(b.price || 0) - parseFloat(a.price || 0));
+      else if (sortMode === "price_asc") list.sort((a, b) => parseFloat(a.price || 0) - parseFloat(b.price || 0));
+
+      document.getElementById("productsGrid").innerHTML = list.slice(0, 16).map((p) => {
+        const imgSrc = proxyImg(p.image || s.image_url, s.domain);
+        const prodUrl = p.handle ? `https://${s.domain}/products/${p.handle}` : `https://${s.domain}`;
+        return `
+        <div class="prod-card" onclick="window.open('${prodUrl}', '_blank')">
+          <div class="prod-img-box">
+            <img src="${imgSrc}" onerror="this.src='https://www.google.com/s2/favicons?domain=${s.domain}&sz=128'" alt="${p.title}" loading="lazy" />
+          </div>
+          <div class="prod-info">
+            <div class="prod-name" title="${p.title}">${p.title}</div>
+            <div class="prod-price-line num">
+              <div>
+                <span class="prod-price">$${p.price}</span>
+                ${p.compare_at_price && parseFloat(p.compare_at_price) > parseFloat(p.price) ? `<span class="prod-old">$${p.compare_at_price}</span>` : ""}
+              </div>
+              <span style="font-size:11px;color:#9ca3af;">${p.created_at || ""}</span>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function getPixelIcon(pxName) {
+      const n = pxName.toLowerCase();
+      if (n.includes("meta") || n.includes("facebook")) return `<span title="${pxName}">${BRAND_SVGS.meta_px}</span>`;
+      if (n.includes("tiktok")) return `<span title="${pxName}">${BRAND_SVGS.tiktok}</span>`;
+      if (n.includes("analytics")) return `<span title="${pxName}">${BRAND_SVGS.ga_px}</span>`;
+      if (n.includes("google ads")) return `<span title="${pxName}">${BRAND_SVGS.gads_px}</span>`;
+      if (n.includes("pinterest")) return `<span title="${pxName}">${BRAND_SVGS.pinterest}</span>`;
+      if (n.includes("clarity")) return `<span title="${pxName}">${BRAND_SVGS.clarity_px}</span>`;
+      if (n.includes("klaviyo")) return `<span title="${pxName}">${BRAND_SVGS.klaviyo_px}</span>`;
+      return `<span style="font-size:12px;padding:3px 8px;border-radius:6px;background:#f3f4f6;border:1px solid #e5e7eb;">${pxName}</span>`;
+    }
+
+    function renderReport(data) {
+      currentReport = data;
+      const s = data.store;
+      document.getElementById("domainInput").value = s.domain;
+      const favSrc = proxyImg(s.favicon, s.domain);
+      const favEl = document.getElementById("shopFavicon");
+      favEl.src = favSrc;
+      favEl.onerror = () => { favEl.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(s.domain)}&sz=128`; };
+
+      const adLogo = document.getElementById("adDomainLogo");
+      adLogo.src = favSrc;
+      adLogo.onerror = () => { adLogo.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(s.domain)}&sz=64`; };
+      document.getElementById("adDomainText").textContent = s.domain;
+      document.getElementById("adDomainPill").href = `https://${s.domain}`;
+
+      document.getElementById("shopBrand").textContent = s.brand_name;
+      document.getElementById("platformIconWrap").innerHTML = s.is_shopify
+        ? BRAND_SVGS.shopify
+        : `<span style="font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:6px;background:#f3f4f6;color:#374151;border:1px solid #e5e7eb;">${s.platform_name}</span>`;
+      document.getElementById("shopDomainLink").href = `https://${s.domain}`;
+      document.getElementById("shopDomainText").textContent = s.domain;
+      document.getElementById("shopCreatedText").textContent = `· ${s.created_at}`;
+      document.getElementById("shopThemeText").textContent = `· ${s.theme_name}`;
+
+      document.getElementById("inpCalibVisits").value = data.traffic.monthly_visits;
+      document.getElementById("inpCalibAov").value = data.revenue.aov_used;
+      document.getElementById("inpCalibCvr").value = data.revenue.cvr_used_pct;
+
+      document.getElementById("metaNiche").textContent = s.niche;
+      const cc = (s.country_code || "US").toLowerCase();
+      document.getElementById("metaCountry").innerHTML = `<img src="https://flagcdn.com/w40/${cc}.png" style="width:18px;height:18px;border-radius:50%;object-fit:cover;"> ${s.country_code} · ${s.currency}`;
+
+      const socEntries = Object.entries(s.socials || {});
+      document.getElementById("metaSocials").innerHTML = socEntries.length
+        ? socEntries.map(([k, u]) => `<a href="${u}" target="_blank" class="icon-link" title="${k}">${BRAND_SVGS[k] || BRAND_SVGS.twitter}</a>`).join("")
+        : `<span style="color:#9ca3af;font-weight:500;">Direct</span>`;
+
+      const tp = data.trustpilot || {};
+      const tpEl = document.getElementById("metaTrustpilot");
+      tpEl.href = tp.url || `https://www.trustpilot.com/review/${s.domain}`;
+      const tpStarSvg = `<svg width="17" height="17" viewBox="0 0 24 24" fill="#00B67A"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      tpEl.innerHTML = tp.rating > 0
+        ? `${tpStarSvg} <span class="num" style="color:#111827;">${tp.rating}</span> <span class="num" style="color:#6b7280;font-weight:500;">(${tp.reviews})</span>`
+        : `${tpStarSvg} <span style="color:#6b7280;font-weight:500;">Check</span>`;
+
+      document.getElementById("metaPixels").innerHTML = (data.pixels || []).length
+        ? data.pixels.map(getPixelIcon).join("")
+        : `<span style="color:#9ca3af;font-weight:500;">None detected</span>`;
+
+      document.getElementById("valVisits").textContent = data.traffic.monthly_visits_fmt;
+      const chg = data.traffic.traffic_change_pct;
+      const dEl = document.getElementById("valVisitsDelta");
+      dEl.className = chg >= 0 ? "delta-pos" : "delta-neg";
+      dEl.textContent = `${chg >= 0 ? "+" : ""}${chg}%`;
+
+      document.getElementById("valRevenue").textContent = data.revenue.est_monthly_revenue_fmt;
+      document.getElementById("valDailyRevenue").textContent = data.revenue.est_daily_revenue_fmt;
+      document.getElementById("aovBadge").textContent = `AOV $${data.revenue.aov_used} · CVR ${data.revenue.cvr_used_pct}% · Last 6 months`;
+
+      document.getElementById("countriesBox").innerHTML = (data.traffic.top_countries || []).map((c) => `
+        <span class="country-chip num">
+          <img src="https://flagcdn.com/w40/${c.code.toLowerCase()}.png" alt="${c.code}" />
+          ${c.share}%
+        </span>
+      `).join("");
+
+      const adv = data.advertising;
+      document.getElementById("sideMetaCount").innerHTML = `<span class="dot-live"></span> ${adv.meta.active_ads} <span class="slash">/ ${adv.meta.total_ads}</span>`;
+      document.getElementById("sideGoogleCount").innerHTML = `<span class="dot-live"></span> ${adv.google.active_ads} <span class="slash">/ ${adv.google.total_ads}</span>`;
+      document.getElementById("sideTiktokCount").textContent = adv.tiktok.active_ads;
+      document.getElementById("sideMetaLink").href = adv.meta.library_url;
+      document.getElementById("sideGoogleLink").href = adv.google.library_url;
+      document.getElementById("sideTiktokLink").href = adv.tiktok.library_url;
+
+      document.getElementById("pillMetaCount").textContent = adv.meta.active_ads;
+      document.getElementById("pillTiktokCount").textContent = adv.tiktok.active_ads;
+      document.getElementById("pillGoogleCount").textContent = adv.google.active_ads;
+
+      document.getElementById("adTargetsBox").innerHTML = (adv.target_countries || []).map((code) => `
+        <span class="country-chip">
+          <img src="https://flagcdn.com/w40/${code.toLowerCase()}.png" alt="${code}" />
+          ${code}
+        </span>
+      `).join("");
+
+      switchTrafficChart(activeTrafficMode);
+      switchAdPlatform(activeAdPlat);
+
+      const prods = data.products || [];
+      document.getElementById("prodTotalCount").textContent = s.product_count || prods.length;
+      document.getElementById("sideProdCount").textContent = s.product_count || prods.length;
+      renderProductsFiltered();
+
+      const apps = data.apps || [];
+      document.getElementById("appsTotalCount").textContent = `(${apps.length})`;
+      document.getElementById("appsList").innerHTML = apps.length
+        ? apps.map((a) => `
+          <a class="app-item" href="${a.url}" target="_blank">
+            <div class="app-left">
+              <div class="app-logo-box">${getAuthenticAppLogo(a.name)}</div>
+              <div style="min-width:0;">
+                <div class="app-title">${a.name}</div>
+                <div class="app-cats">${a.categories}</div>
+              </div>
+            </div>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        `).join("")
+        : `<div style="color:#6b7280;font-size:13.5px;">Custom storefront stack</div>`;
+
+      const sims = data.similar_shops || [];
+      document.getElementById("sideSimCount").textContent = sims.length;
+      document.getElementById("similarShopsGrid").innerHTML = sims.map((sim) => `
+        <div class="sim-card" onclick="loadDomain('${sim.domain}')">
+          <div class="sim-top">
+            <div class="sim-brand">
+              <img class="sim-logo" src="https://www.google.com/s2/favicons?domain=${sim.domain}&sz=128" alt="${sim.domain}" />
+              <strong style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${sim.brand_name}</strong>
+            </div>
+            <span class="rev-chip num">${sim.est_monthly_revenue_fmt}/mo</span>
+          </div>
+          <div style="font-size:12.5px;color:#6b7280;">${sim.domain} · ${sim.niche}</div>
+          <div style="font-size:13px;font-weight:600;color:#374151;" class="num">${sim.monthly_visits_fmt} visits · ${sim.active_ads} ads · ${sim.flagship_price}</div>
+        </div>
+      `).join("");
+
+      const bb = data.brandback || {};
+      document.getElementById("waybackLink").href = bb.wayback_url || `https://web.archive.org/web/*/${s.domain}`;
+      document.getElementById("brandbackList").innerHTML = (bb.events || []).map((ev) => {
+        const cleanBadge = String(ev.badge || "Milestone").replace(/^[^\w\s]+\s*/, "");
+        return `
+        <div class="timeline-row">
+          <div>
+            <span class="tag-soft">${cleanBadge}</span>
+            <div style="font-weight:600;font-size:13.5px;margin-top:6px;">${ev.title}</div>
+            <div style="font-size:12.5px;color:#6b7280;margin-top:2px;">${ev.detail}</div>
+          </div>
+          <span style="font-size:12px;font-weight:600;color:#6b7280;white-space:nowrap;">${ev.date}</span>
+        </div>`;
+      }).join("");
+
+      updateBrandtrackerButton();
+      renderBrandtrackerSection();
+    }
+
+    async function loadDomain(domOverride, overrideVisits = 0, overrideAov = 0, overrideCvr = 0) {
+      const dom = (domOverride || document.getElementById("domainInput").value || "nillkin.com").trim();
+      document.getElementById("statusBanner").textContent = `Loading ${dom}...`;
+      try {
+        const url = `/api/trendtrack-shop-overview?domain=${encodeURIComponent(dom)}&visits=${overrideVisits}&aov=${overrideAov}&cvr=${overrideCvr}`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+        if (data.ok) {
+          renderReport(data);
+          document.getElementById("statusBanner").textContent = `Synced: ${data.domain}`;
+          history.replaceState(null, "", `/explorer.html?domain=${encodeURIComponent(data.domain)}`);
+        }
+      } catch (e) {
+        document.getElementById("statusBanner").textContent = `Error: ${e.message}`;
+      }
+    }
+
+    function toggleCalibrateBar() { document.getElementById("calibBar").classList.toggle("open"); }
+    function applyCalibration() {
+      if (!currentReport) return;
+      loadDomain(
+        currentReport.domain,
+        Number(document.getElementById("inpCalibVisits").value || 0),
+        Number(document.getElementById("inpCalibAov").value || 0),
+        Number(document.getElementById("inpCalibCvr").value || 0)
+      );
+    }
+    function resetCalibration() { if (currentReport) loadDomain(currentReport.domain, 0, 0, 0); }
+    function copyExplorerLink() {
+      navigator.clipboard.writeText(window.location.href);
+      document.getElementById("statusBanner").textContent = "Link copied to clipboard";
+    }
+    async function pushCurrentToHunter() {
+      if (!currentReport) return;
+      const resp = await fetch("/api/extension-ingest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ domain: currentReport.domain }),
+      });
+      const res = await resp.json();
+      if (res.ok) document.getElementById("statusBanner").textContent = `Saved ${res.domain} (Adams Score: ${res.adams_similarity_score})`;
+    }
+    function exportExplorerCsv() {
+      if (!currentReport || !currentReport.products?.length) return;
+      const rows = [["ID", "Title", "Price", "CreatedAt", "Image"].join(",")];
+      for (const p of currentReport.products) {
+        rows.push([p.id, `"${(p.title || "").replace(/"/g, '""')}"`, p.price, p.created_at || "", `"${p.image || ""}"`].join(","));
+      }
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${currentReport.domain}_products.csv`;
+      a.click();
+    }
+
+    document.getElementById("domainInput").addEventListener("keydown", (e) => { if (e.key === "Enter") loadDomain(); });
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      loadDomain(params.get("domain") || "nillkin.com");
+    });
+  </script>
+</body>
+</html>

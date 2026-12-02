@@ -1,0 +1,3656 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dropship Ads Hunter Studio — Workspace v4.2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Ccircle cx='15' cy='15' r='6.5' fill='none' stroke='%23ffffff' stroke-width='2.4'/%3E%3Cpath d='M20 20l5 5' stroke='%2310b981' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ================================================================
+       DESIGN TOKENS — SCIENTIFIC STUDIO v4.2 (LIGHT + DARK MODE)
+       ================================================================ */
+    :root {
+      --canvas: #F6F8FB;
+      --surface: #FFFFFF;
+      --surface-subtle: #F8FAFC;
+      --surface-hover: #F1F5F9;
+      --surface-active: #EEF2FF;
+      --sidebar-bg: #F3F5F9;
+
+      --ink: #0F172A;
+      --ink-secondary: #334155;
+      --ink-muted: #64748B;
+      --ink-faint: #94A3B8;
+
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --btn-primary-bg: #0F172A;
+      --btn-primary-hover: #1E293B;
+      --btn-primary-fg: #FFFFFF;
+
+      --emerald-bg: #ECFDF5;
+      --emerald-fg: #047857;
+      --emerald-border: #A7F3D0;
+      --emerald-solid: #059669;
+      --emerald-solid-hover: #047857;
+
+      --teal-bg: #F0FDFA;
+      --teal-fg: #0F766E;
+      --teal-border: #99F6E4;
+
+      --amber-bg: #FFFBEB;
+      --amber-fg: #B45309;
+      --amber-border: #FDE68A;
+      --amber-dot: #F59E0B;
+
+      --blue-bg: #EFF6FF;
+      --blue-fg: #1D4ED8;
+      --blue-border: #BFDBFE;
+
+      --violet-bg: #F5F3FF;
+      --violet-fg: #6D28D9;
+      --violet-border: #DDD6FE;
+
+      --danger-bg: #FEF2F2;
+      --danger-fg: #B91C1C;
+      --danger-border: #FECACA;
+
+      --star-active: #F59E0B;
+      --star-row-bg: #FFFDF5;
+      --star-row-hover: #FEF8E6;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-drawer: -12px 0 36px rgba(15, 23, 42, 0.14);
+      --shadow-modal: 0 24px 48px -12px rgba(15, 23, 42, 0.22);
+      --sticky-shadow: 4px 0 12px -4px rgba(15, 23, 42, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    html[data-theme="dark"] {
+      --canvas: #090C12;
+      --surface: #10141D;
+      --surface-subtle: #151A26;
+      --surface-hover: #1A2130;
+      --surface-active: #1E2942;
+      --sidebar-bg: #0D1017;
+
+      --ink: #F1F5F9;
+      --ink-secondary: #CBD5E1;
+      --ink-muted: #94A3B8;
+      --ink-faint: #64748B;
+
+      --border: #1F2636;
+      --border-strong: #2E384D;
+
+      --btn-primary-bg: #F8FAFC;
+      --btn-primary-hover: #E2E8F0;
+      --btn-primary-fg: #0F172A;
+
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-fg: #34D399;
+      --emerald-border: rgba(16, 185, 129, 0.34);
+      --emerald-solid: #10B981;
+      --emerald-solid-hover: #059669;
+
+      --teal-bg: rgba(20, 184, 166, 0.14);
+      --teal-fg: #2DD4BF;
+      --teal-border: rgba(20, 184, 166, 0.34);
+
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-fg: #FBBF24;
+      --amber-border: rgba(245, 158, 11, 0.34);
+      --amber-dot: #F59E0B;
+
+      --blue-bg: rgba(59, 130, 246, 0.15);
+      --blue-fg: #60A5FA;
+      --blue-border: rgba(59, 130, 246, 0.34);
+
+      --violet-bg: rgba(139, 92, 246, 0.15);
+      --violet-fg: #A78BFA;
+      --violet-border: rgba(139, 92, 246, 0.35);
+
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-fg: #F87171;
+      --danger-border: rgba(239, 68, 68, 0.34);
+
+      --star-active: #FBBF24;
+      --star-row-bg: rgba(245, 158, 11, 0.065);
+      --star-row-hover: rgba(245, 158, 11, 0.11);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-drawer: -16px 0 44px rgba(0, 0, 0, 0.55);
+      --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.65);
+      --sticky-shadow: 4px 0 12px -4px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono, .num {
+      font-variant-numeric: tabular-nums;
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    /* ================================================================
+       APP SHELL (LOCKED FULL VIEWPORT — ZERO OUTER SCROLL)
+       ================================================================ */
+    .shell {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* LEFT COLLAPSIBLE SIDEBAR */
+    .sidebar {
+      width: 242px;
+      flex: 0 0 242px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: width 180ms ease, flex-basis 180ms ease;
+      overflow: hidden;
+      z-index: 35;
+    }
+    .sidebar.collapsed {
+      width: 60px;
+      flex-basis: 60px;
+    }
+    .sidebar-brand {
+      height: 56px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-name { font-size: 13.5px; font-weight: 700; letter-spacing: -0.015em; }
+    .brand-ver { font-size: 11px; color: var(--ink-muted); font-weight: 500; }
+    .sidebar.collapsed .brand-text,
+    .sidebar.collapsed .nav-label,
+    .sidebar.collapsed .nav-count,
+    .sidebar.collapsed .nav-group-title,
+    .sidebar.collapsed .sidebar-cta-text { display: none; }
+    .sidebar.collapsed .sidebar-brand { justify-content: center; padding: 0; }
+    .sidebar.collapsed .brand-mark { display: none; }
+
+    .sidebar-scroll {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .sidebar-cta {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: var(--emerald-solid);
+      color: #FFFFFF;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background 150ms ease, transform 120ms ease;
+    }
+    .sidebar-cta:hover { background: var(--emerald-solid-hover); }
+    .sidebar.collapsed .sidebar-cta { padding: 9px 0; }
+
+    .nav-group-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 0 8px 6px;
+      letter-spacing: 0.02em;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 130ms ease, color 130ms ease;
+    }
+    .nav-item:hover { background: var(--surface-hover); color: var(--ink); }
+    .nav-item.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-item-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .nav-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav-count {
+      font-size: 11px;
+      color: var(--ink-muted);
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 0 6px;
+      min-width: 22px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .sidebar.collapsed .nav-item { justify-content: center; padding: 8px 0; }
+
+    .sidebar-footer {
+      padding: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* MAIN WORKSPACE AREA */
+    .main-area {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    /* PINNED TOP COMMAND BAR */
+    .topbar {
+      height: 54px;
+      flex: 0 0 54px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 30;
+    }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 235px;
+      max-width: 24vw;
+      flex-shrink: 1;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 10px;
+      color: var(--ink-faint);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 52px 0 32px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .search-input:focus {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+    .kbd-hint {
+      position: absolute;
+      right: 8px;
+      font-size: 10.5px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      pointer-events: none;
+    }
+
+    /* COMPACT METRICS STRIP */
+    .kpi-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .kpi-item strong { color: var(--ink); font-weight: 600; margin-left: 4px; }
+    .kpi-div { width: 1px; height: 14px; background: var(--border); }
+    @media (max-width: 1180px) { .kpi-strip { display: none; } }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .select-clean {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+    }
+    .pan-bar {
+      height: 32px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+    .pan-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .pan-btn:hover { background: var(--surface-hover); color: var(--ink); }
+    .pan-range {
+      width: 86px;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* BUTTONS */
+    .btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 130ms ease, border-color 130ms ease;
+    }
+    .btn:hover { background: var(--surface-hover); }
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border-color: var(--btn-primary-bg);
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: var(--btn-primary-hover); border-color: var(--btn-primary-hover); }
+    .btn-emerald {
+      background: var(--emerald-solid);
+      color: #FFFFFF;
+      border-color: var(--emerald-solid);
+      font-weight: 600;
+    }
+    .btn-emerald:hover { background: var(--emerald-solid-hover); }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-fg);
+      border-color: var(--danger-border);
+    }
+    .btn-icon {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .btn-icon:hover { background: var(--surface-hover); color: var(--ink); }
+
+    /* PINNED QUICK FILTER PILLS BAR (BELOW TOPBAR) */
+    .quick-filter-bar {
+      flex: 0 0 auto;
+      padding: 7px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 28;
+      flex-wrap: wrap;
+    }
+    .quick-pills-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .qpill {
+      height: 27px;
+      padding: 0 9px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 130ms ease;
+    }
+    .qpill:hover {
+      border-color: var(--ink-muted);
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+    .qpill.active {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border-color: var(--btn-primary-bg);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+    .qpill.qpill-star.active {
+      background: #D97706;
+      border-color: #D97706;
+      color: #FFFFFF;
+    }
+    .qpill.qpill-gkp.active {
+      background: var(--emerald-solid);
+      border-color: var(--emerald-solid);
+      color: #FFFFFF;
+    }
+    .qpill-count {
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      line-height: 1.45;
+    }
+    .qpill.active .qpill-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: inherit;
+      border-color: transparent;
+    }
+
+    /* ================================================================
+       LOCKED VIEWPORT SCIENTIFIC 9-COLUMN DATA TABLE
+       ================================================================ */
+    .grid-viewport {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      overflow: auto;
+      background: var(--surface);
+      position: relative;
+    }
+    .grid-viewport::-webkit-scrollbar { width: 10px; height: 10px; }
+    .grid-viewport::-webkit-scrollbar-track { background: transparent; }
+    .grid-viewport::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 99px;
+      border: 2px solid var(--surface);
+    }
+    .grid-viewport::-webkit-scrollbar-thumb:hover { background: var(--ink-faint); }
+
+    table.data-grid {
+      width: 100%;
+      min-width: 1290px;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+    }
+    table.data-grid thead th {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 40px;
+      padding: 0 11px;
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+      user-select: none;
+    }
+    table.data-grid thead th.sticky-col {
+      left: 0;
+      z-index: 30;
+      border-right: 1px solid var(--border);
+      box-shadow: var(--sticky-shadow);
+    }
+    table.data-grid tbody tr {
+      transition: background 120ms ease;
+      cursor: pointer;
+    }
+    table.data-grid tbody td {
+      padding: 12px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      background: var(--surface);
+      font-size: 12.5px;
+    }
+    table.data-grid tbody td.sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      min-width: 295px;
+      max-width: 330px;
+      border-right: 1px solid var(--border);
+      box-shadow: var(--sticky-shadow);
+    }
+    table.data-grid tbody tr:nth-child(even) td { background: var(--surface-subtle); }
+    table.data-grid tbody tr:nth-child(even) td.sticky-col { background: var(--surface-subtle); }
+
+    table.data-grid tbody tr.row-starred td {
+      background: var(--star-row-bg);
+    }
+    table.data-grid tbody tr.row-starred td.sticky-col {
+      background: var(--star-row-bg);
+      box-shadow: inset 3px 0 0 var(--star-active), var(--sticky-shadow);
+    }
+    table.data-grid tbody tr.row-starred:hover td,
+    table.data-grid tbody tr.row-starred:hover td.sticky-col {
+      background: var(--star-row-hover);
+    }
+
+    table.data-grid tbody tr:hover td,
+    table.data-grid tbody tr:hover td.sticky-col { background: var(--surface-hover); }
+    table.data-grid tbody tr.selected td,
+    table.data-grid tbody tr.selected td.sticky-col { background: var(--surface-active); }
+
+    /* CELL COMPONENTS */
+    .prod-cell { display: flex; align-items: center; gap: 10px; }
+    .pin-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      width: 36px;
+    }
+    .star-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-faint);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 130ms ease;
+    }
+    .star-btn:hover {
+      border-color: var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--star-active);
+      transform: scale(1.08);
+    }
+    .star-btn.starred {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--star-active);
+      box-shadow: 0 1px 3px rgba(245, 158, 11, 0.25);
+    }
+    .rank-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      line-height: 1.3;
+    }
+    .row-starred .rank-pill {
+      background: var(--amber-bg);
+      color: var(--amber-fg);
+      border-color: var(--amber-border);
+    }
+    .thumb-wrap {
+      width: 42px;
+      height: 54px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-faint);
+    }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .prod-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .prod-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .domain-anchor {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .domain-anchor:hover { color: var(--blue-fg); text-decoration: underline; }
+
+    .price-main { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .price-sub { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: opacity 130ms ease, background 130ms ease;
+    }
+    .tag:hover { opacity: 0.88; }
+    .tag-emerald { background: var(--emerald-bg); color: var(--emerald-fg); border-color: var(--emerald-border); }
+    .tag-teal { background: var(--teal-bg); color: var(--teal-fg); border-color: var(--teal-border); }
+    .tag-amber { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-border); }
+    .tag-blue { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-border); }
+    .tag-violet { background: var(--violet-bg); color: var(--violet-fg); border-color: var(--violet-border); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger-fg); border-color: var(--danger-border); }
+    .tag-neutral { background: var(--surface-subtle); color: var(--ink-secondary); border-color: var(--border); }
+    .tag-gkp-real {
+      background: var(--emerald-solid);
+      color: #FFFFFF;
+      border-color: var(--emerald-solid);
+      font-weight: 700;
+      font-size: 10px;
+      padding: 1px 6px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .dot-amber { background: var(--amber-dot); }
+    .dot-emerald { background: var(--emerald-solid); }
+    .dot-white { background: #FFFFFF; }
+    .dot-danger { background: var(--danger-fg); }
+
+    .tube-warn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--amber-bg);
+      color: var(--amber-fg);
+      border: 1px solid var(--amber-border);
+    }
+
+    .legal-detail-txt {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      max-width: 220px;
+    }
+
+    .cr-verdict-card {
+      border-radius: var(--radius-md);
+      padding: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cr-verdict-card.tier-pd { background: var(--teal-bg); border-color: var(--teal-border); }
+    .cr-verdict-card.tier-clean { background: var(--blue-bg); border-color: var(--blue-border); }
+    .cr-verdict-card.tier-danger { background: var(--danger-bg); border-color: var(--danger-border); }
+    .cr-signal-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cr-ext-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .score-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .score-track {
+      width: 44px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .score-fill { height: 100%; border-radius: 99px; background: var(--emerald-solid); }
+    .score-num { font-weight: 700; font-size: 12.5px; min-width: 20px; text-align: right; }
+
+    .row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 5px; }
+    .btn-xs { height: 28px; padding: 0 9px; font-size: 11.5px; border-radius: 5px; }
+
+    /* ================================================================
+       SLIDE-OVER INSPECTOR DRAWER (RIGHT PANEL — CLEAN & NON-DESTRUCTIVE)
+       ================================================================ */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 24, 40, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+      z-index: 60;
+    }
+    .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: 620px;
+      max-width: 95vw;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-drawer);
+      transform: translateX(100%);
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 8px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      flex-shrink: 0;
+    }
+    .drawer-tab {
+      flex: 1;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 130ms ease;
+    }
+    .drawer-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .analysis-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .analysis-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .platform-grid {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 7px 10px;
+      font-size: 12px;
+      align-items: baseline;
+    }
+    .platform-key {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .preset-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .preset-chip:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .sidebar-cta-secondary {
+      margin: 0 12px 10px;
+      height: 34px;
+      border-radius: var(--radius-md);
+      background: var(--ink);
+      color: var(--surface);
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: opacity 140ms ease;
+    }
+    .sidebar-cta-secondary:hover { opacity: 0.9; }
+    .sidebar.collapsed .sidebar-cta-secondary span { display: none; }
+
+    .drawer-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .drawer-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .drawer-hero {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .drawer-thumb {
+      width: 72px;
+      height: 92px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      background: var(--surface-subtle);
+      flex-shrink: 0;
+    }
+    .drawer-title { font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+    .drawer-sub { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .mini-stat {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+    .mini-stat-label { font-size: 11px; color: var(--ink-muted); }
+    .mini-stat-val { font-size: 14px; font-weight: 700; margin-top: 2px; color: var(--ink); }
+
+    .panel-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: var(--surface);
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .panel-head h4 { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+
+    table.kw-mini { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.kw-mini th {
+      text-align: left;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 5px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.kw-mini td { padding: 7px 6px; border-bottom: 1px solid var(--border); }
+    table.kw-mini tr:last-child td { border-bottom: none; }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+    .field-input, .field-textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .field-input:focus, .field-textarea:focus {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    /* ================================================================
+       MODALS & FLOATING TOAST
+       ================================================================ */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 24, 40, 0.45);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 90;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h3 { font-size: 15px; font-weight: 700; }
+    .modal-content { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .modal-foot {
+      padding: 12px 20px;
+      background: var(--surface-subtle);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      text-align: center;
+      background: var(--surface-subtle);
+      cursor: pointer;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .dropzone:hover { border-color: var(--ink); background: var(--surface-hover); }
+
+    .toast-host {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #101828;
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    html[data-theme="dark"] .toast-host { background: #F8FAFC; color: #0F172A; }
+    .toast-host.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty-state {
+      padding: 64px 24px;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- ============================================================
+         LEFT COLLAPSIBLE SIDEBAR (SAVED VIEWS + TOOLS)
+         ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">Ads Hunter</div>
+            <div class="brand-ver">Studio v4.2</div>
+          </div>
+        </div>
+        <button class="btn-icon" onclick="toggleSidebar()" title="Thu gọn / Mở rộng thanh trái" aria-label="Thu gọn thanh điều hướng">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <button class="sidebar-cta" style="margin-bottom:6px;" onclick="openModal('huntModal')" title="Quét tự động store giá cao ≥ $35">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sidebar-cta-text">Đi Tìm Kèo Giá Cao</span>
+        </button>
+
+        <button class="sidebar-cta-secondary" onclick="openModal('aiDiscoverModal')" title="Dùng bộ não AI tìm kèo mới theo chuẩn Adams Map">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+          <span>AI Săn Kèo Kiểu Adams</span>
+        </button>
+
+        <!-- Saved Views: Priority, Copyright & Real GKP (v4.2) -->
+        <div id="viewNav">
+          <div class="nav-group-title">Ưu tiên, Bản quyền &amp; GKP</div>
+          <div class="nav-list" style="margin-bottom:14px;">
+            <button class="nav-item active" data-view="all" onclick="setView('all')">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                <span class="nav-label">Tất cả kho (Cũ + Mới)</span>
+              </span>
+              <span class="nav-count" id="cnt-all">0</span>
+            </button>
+
+            <button class="nav-item" data-view="starred" onclick="setView('starred')" title="9 kèo Anh Dũng iu đang quan tâm (#7–#10 &amp; #12–#16)">
+              <span class="nav-item-left">
+                <span style="color:var(--star-active); font-size:14px; line-height:1;">★</span>
+                <span class="nav-label" style="font-weight:600;">★ Kèo Quan Tâm (#7–#16)</span>
+              </span>
+              <span class="nav-count" id="cnt-starred">0</span>
+            </button>
+
+            <button class="nav-item" data-view="clean_legal" onclick="setView('clean_legal')" title="Public Domain &lt;1931 hoặc tự thiết kế sạch 100%">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal-fg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span class="nav-label">Sạch Bản Quyền (PD &amp; Tự làm)</span>
+              </span>
+              <span class="nav-count" id="cnt-clean-legal">0</span>
+            </button>
+
+            <button class="nav-item" data-view="pd_only" onclick="setView('pd_only')" title="Tác phẩm xuất bản trước 1931 hết hạn bản quyền 100%">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--emerald-fg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span class="nav-label">100% PD Hết Hạn (&lt;1931)</span>
+              </span>
+              <span class="nav-count" id="cnt-pd-only">0</span>
+            </button>
+
+            <button class="nav-item" data-view="wave_1" onclick="setView('wave_1')" title="Nhóm Đợt 1 chạy test ngay">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--emerald-solid)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                <span class="nav-label">Đợt 1 · Chạy ngay</span>
+              </span>
+              <span class="nav-count" id="cnt-wave1">0</span>
+            </button>
+
+            <button class="nav-item" data-view="gkp_real" onclick="setView('gkp_real')" title="Đã đối chiếu số tìm kiếm &amp; CPC thật từ Google Ads 384-322-8893">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--emerald-fg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span class="nav-label">Số GKP Thật (384-322-8893)</span>
+              </span>
+              <span class="nav-count" id="cnt-gkp-real">0</span>
+            </button>
+          </div>
+
+          <div class="nav-group-title">Phân loại Hình thái &amp; Ads</div>
+          <div class="nav-list">
+            <button class="nav-item" data-view="adams_fit" onclick="setView('adams_fit')">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span class="nav-label">Chuẩn Adams Map (≥85đ)</span>
+              </span>
+              <span class="nav-count" id="cnt-adams">0</span>
+            </button>
+
+            <button class="nav-item" data-view="one_product" onclick="setView('one_product')">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <span class="nav-label">Web 1 sản phẩm (≤8 SP)</span>
+              </span>
+              <span class="nav-count" id="cnt-oneprod">0</span>
+            </button>
+
+            <button class="nav-item" data-view="one_sku_strict" onclick="setView('one_sku_strict')">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+                <span class="nav-label">Đúng 1 SP duy nhất</span>
+              </span>
+              <span class="nav-count" id="cnt-high">0</span>
+            </button>
+
+            <button class="nav-item" data-view="form_chart" onclick="setView('form_chart')">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+                <span class="nav-label">Biểu đồ / In khổ lớn</span>
+              </span>
+              <span class="nav-count" id="cnt-chart">0</span>
+            </button>
+
+            <button class="nav-item" data-view="form_hybrid" onclick="setView('form_hybrid')">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                <span class="nav-label">Vật lý mạnh + PDF</span>
+              </span>
+              <span class="nav-count" id="cnt-hybrid">0</span>
+            </button>
+
+            <button class="nav-item" data-view="form_book" onclick="setView('form_book')">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/></svg>
+                <span class="nav-label">Sách / Bộ Kit vật lý</span>
+              </span>
+              <span class="nav-count" id="cnt-book">0</span>
+            </button>
+
+            <button class="nav-item" data-view="form_pdf" onclick="setView('form_pdf')">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span class="nav-label">100% PDF Số ($0 Cost)</span>
+              </span>
+              <span class="nav-count" id="cnt-pdf">0</span>
+            </button>
+
+            <button class="nav-item" data-view="open_search" onclick="setView('open_search')">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span class="nav-label">Bỏ trống Google Ads</span>
+              </span>
+              <span class="nav-count" id="cnt-open">0</span>
+            </button>
+
+            <button class="nav-item" data-view="live_gads" onclick="setView('live_gads')">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                <span class="nav-label">Đang chạy Google Ads</span>
+              </span>
+              <span class="nav-count" id="cnt-live">0</span>
+            </button>
+
+            <button class="nav-item" data-view="built_site" onclick="setView('built_site')">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span class="nav-label">Đã dựng Web Local</span>
+              </span>
+              <span class="nav-count" id="cnt-site">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tools -->
+        <div>
+          <div class="nav-group-title">Công cụ vận hành</div>
+          <div class="nav-list">
+            <button class="nav-item" onclick="openTop1Autopilot(0)" style="color:#FFFFFF;background:linear-gradient(135deg,#059669,#047857);font-weight:700;margin-bottom:4px;box-shadow:var(--shadow-sm);">
+              <span class="nav-item-left">
+                <span style="font-size:14px;">🚀</span>
+                <span class="nav-label">Chiến Lược &amp; Lên Camp Top 1</span>
+              </span>
+            </button>
+
+            <button class="nav-item" onclick="openCopyrightModal()" style="color:var(--teal-fg);background:var(--teal-bg);border:1px solid var(--teal-border);font-weight:700;margin-bottom:4px;">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span class="nav-label">Kiểm tra Bản Quyền (&lt;1931)</span>
+              </span>
+            </button>
+
+            <a class="nav-item" href="/explorer.html?domain=nillkin.com" target="_blank" style="text-decoration:none;color:var(--emerald-fg);background:var(--emerald-bg);font-weight:700;">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span class="nav-label">TrendTrack Explorer (Pro)</span>
+              </span>
+            </a>
+
+            <button class="nav-item" onclick="openModal('harvestModal')">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                <span class="nav-label">Đào kho sách PD (&lt;1931)</span>
+              </span>
+            </button>
+
+            <button class="nav-item" onclick="openModal('gkpModal')">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                <span class="nav-label">Keyword Planner (CSV)</span>
+              </span>
+            </button>
+
+            <button class="nav-item" onclick="openModal('cloneModal')">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="4" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="18" y2="21"/></svg>
+                <span class="nav-label">Dựng Web từ Link</span>
+              </span>
+            </button>
+
+            <button class="nav-item" onclick="openModal('pnlModal')">
+              <span class="nav-item-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="16" y1="14" y2="14"/><line x1="8" x2="12" y1="18" y2="18"/></svg>
+                <span class="nav-label">Máy tính P&amp;L &amp; ROAS</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" onclick="toggleTheme()">
+          <span class="nav-item-left">
+            <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span class="nav-label" id="themeLabel">Chế độ tối (Đêm)</span>
+          </span>
+        </button>
+        <button class="nav-item" onclick="openModal('apiModal')">
+          <span class="nav-item-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="nav-label">Cấu hình API</span>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ============================================================
+         MAIN WORKSPACE (TOP COMMAND BAR + PINNED QUICK FILTERS + 9-COL GRID)
+         ============================================================ -->
+    <section class="main-area">
+      <header class="topbar">
+        <div style="display:flex; align-items:center; gap:14px; min-width:0;">
+          <div class="search-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="qSearch" class="search-input" placeholder="Tìm sản phẩm, domain, năm XB, từ khoá..." oninput="render()" />
+            <span class="kbd-hint">Ctrl K</span>
+          </div>
+
+          <div class="kpi-strip num">
+            <span class="kpi-item">Đang xem<strong id="kpiCount">0</strong></span>
+            <span class="kpi-div"></span>
+            <span class="kpi-item">Sạch BQ<strong id="kpiClean" style="color:var(--teal-fg);">0</strong></span>
+            <span class="kpi-div"></span>
+            <span class="kpi-item">GKP Thật<strong id="kpiGkpReal" style="color:var(--emerald-fg);">0</strong></span>
+            <span class="kpi-div"></span>
+            <span class="kpi-item">Giá TB<strong id="kpiPrice">$0</strong></span>
+            <span class="kpi-div"></span>
+            <span class="kpi-item">GAds Live<strong id="kpiLive">0</strong></span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="btn btn-emerald" onclick="openTop1Autopilot(0)" title="Trung tâm Multi-Agent Research Từ Khoá &amp; Lên Camp Top 1 (Google Ads Autopilot)">
+            🚀 Lên Camp Top 1
+          </button>
+          <select id="sortBy" class="select-clean" onchange="render()">
+            <option value="starred_first" selected>Ưu tiên: ★ Quan Tâm &amp; Đợt 1–3</option>
+            <option value="rank_asc">Xếp hạng: #1 → #16 (Đợt 1 → 3)</option>
+            <option value="adams_desc">Giống Adams Map nhất</option>
+            <option value="score">Điểm Win cao nhất</option>
+            <option value="price_desc">Giá bán: Cao → Thấp</option>
+            <option value="vol_desc">Search Volume: Cao → Thấp</option>
+            <option value="cpc_asc">CPC: Rẻ → Đắt</option>
+          </select>
+
+          <div class="pan-bar" title="Kéo thanh trượt hoặc giữ Shift + Lăn chuột để cuộn ngang bảng">
+            <button class="pan-btn" onclick="panGrid(-320)" aria-label="Cuộn trái">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <input type="range" id="panSlider" class="pan-range" min="0" max="1000" value="0" oninput="slideGrid(this.value)" />
+            <button class="pan-btn" onclick="panGrid(320)" aria-label="Cuộn phải">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- PINNED QUICK FILTER PILLS BAR (FIXED BELOW TOPBAR — DOES NOT SCROLL WITH GRID) -->
+      <div class="quick-filter-bar" id="quickFilterBar">
+        <div class="quick-pills-group">
+          <button class="qpill active" data-view="all" onclick="setView('all')">
+            Tất cả <span class="qpill-count" id="qcnt-all">0</span>
+          </button>
+          <button class="qpill qpill-star" data-view="starred" onclick="setView('starred')">
+            ★ Đang quan tâm <span class="qpill-count" id="qcnt-starred">0</span>
+          </button>
+          <button class="qpill" data-view="wave_1" onclick="setView('wave_1')">
+            ⚡ Đợt 1 (Test ngay) <span class="qpill-count" id="qcnt-wave1">0</span>
+          </button>
+          <button class="qpill" data-view="clean_legal" onclick="setView('clean_legal')">
+            🛡️ Sạch Bản Quyền <span class="qpill-count" id="qcnt-clean">0</span>
+          </button>
+          <button class="qpill qpill-gkp" data-view="gkp_real" onclick="setView('gkp_real')">
+            📊 GKP Thật <span class="qpill-count" id="qcnt-gkp">0</span>
+          </button>
+          <button class="qpill" data-view="form_pdf" onclick="setView('form_pdf')">
+            📄 100% PDF $0 <span class="qpill-count" id="qcnt-pdf">0</span>
+          </button>
+          <button class="qpill" data-view="form_chart" onclick="setView('form_chart')">
+            🗺️ Biểu đồ khổ lớn <span class="qpill-count" id="qcnt-chart">0</span>
+          </button>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+          <button class="btn btn-xs" style="border-color:var(--teal-border); background:var(--teal-bg); color:var(--teal-fg); font-weight:600;" onclick="openCopyrightModal()">
+            🛡️ Check Bản Quyền Live
+          </button>
+        </div>
+      </div>
+
+      <!-- LOCKED VIEWPORT SCIENTIFIC 9-COLUMN DATA GRID -->
+      <div class="grid-viewport" id="gridViewport" onscroll="syncPanSlider()">
+        <table class="data-grid">
+          <thead>
+            <tr>
+              <th class="sticky-col"># / ★ &amp; Sản phẩm</th>
+              <th>Bản quyền &amp; Năm XB</th>
+              <th style="text-align:right;">Giá &amp; Cấu trúc Cost</th>
+              <th style="text-align:right;">Cầu Tìm Kiếm &amp; CPC</th>
+              <th>Google Ads Live</th>
+              <th>Meta Ad Library</th>
+              <th>Doanh thu ước tính</th>
+              <th style="text-align:right;">Điểm Adams / Win</th>
+              <th style="text-align:right;">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="gridBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       SLIDE-OVER INSPECTOR DRAWER (2-TAB 8-LAYER DEEP ANALYSIS)
+       ============================================================ -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer" aria-label="Chi tiết sản phẩm">
+    <div class="drawer-header">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-weight:700; font-size:13.5px;">Hồ sơ Phân tích Chiến lược 8 Lớp</span>
+        <span class="mono" id="drawerIdTag" style="font-size:11px; color:var(--ink-muted);"></span>
+      </div>
+      <div style="display:flex; align-items:center; gap:4px;">
+        <button class="btn-icon" onclick="stepDrawer(-1)" title="Kèo phía trên (↑)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+        </button>
+        <button class="btn-icon" onclick="stepDrawer(1)" title="Kèo phía dưới (↓)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button class="btn-icon" onclick="closeDrawer()" title="Đóng (Esc)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="drawer-tabs">
+      <button class="drawer-tab active" id="dTabAnalysis" onclick="switchDrawerTab('analysis')">1. Phân tích sâu 8 Lớp &amp; Điểm mạnh/yếu</button>
+      <button class="drawer-tab" id="dTabOps" onclick="switchDrawerTab('ops')">2. Từ khoá GKP · Doanh thu · Dựng Web</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- 0. AI DISCOVER ADAMS-MAP PRODUCTS MODAL -->
+  <div class="modal-bg" id="aiDiscoverModal" onclick="if(event.target===this)closeModal('aiDiscoverModal')">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="modal-head">
+        <h3>AI Săn Kèo Mới Theo Chuẩn Adams Map</h3>
+        <button class="btn-icon" onclick="closeModal('aiDiscoverModal')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="modal-content">
+        <p style="color:var(--ink-muted); font-size:12.5px;">Bộ não AI dùng công thức 6 trục của <code>adamsmapofhistory.com</code> để tìm các web 1 sản phẩm có thương hiệu riêng, tự động cào kiểm chứng giá thật, phân loại Vật lý vs PDF và lập hồ sơ phân tích 8 lớp.</p>
+        <div>
+          <label class="field-label">Chọn nhanh ngách mẫu giống Adams Map</label>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="preset-chip" onclick="document.getElementById('aiFocusPrompt').value='Biểu đồ Lịch sử, Kinh Thánh, Gia phả & Bản đồ cổ khổ lớn gập accordion hoặc treo tường giá >= $39'">Biểu đồ Lịch sử &amp; Kinh Thánh</span>
+            <span class="preset-chip" onclick="document.getElementById('aiFocusPrompt').value='Biểu đồ Giải phẫu, Thảo dược, Bảng tuần hoàn, Nhạc lý khổ lớn cho gia đình Homeschool Mỹ'">Biểu đồ Khoa học / Giải phẫu / Nhạc lý</span>
+            <span class="preset-chip" onclick="document.getElementById('aiFocusPrompt').value='Phễu 1 cuốn sách Thảo dược, Y học tự nhiên, Sinh tồn tự cung tự cấp giá $37-$59 kèm bonus PDF'">Phễu 1 Sách Thảo dược &amp; Sinh tồn</span>
+            <span class="preset-chip" onclick="document.getElementById('aiFocusPrompt').value='Bản vẽ DIY Mộc, Sơ đồ điện Campervan, Sách công thức nấu ăn High-Protein PDF giá >= $39'">Bản vẽ DIY &amp; Cookbook PDF</span>
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Mô tả hướng sản phẩm anh iu muốn AI săn thêm</label>
+          <textarea id="aiFocusPrompt" rows="3" class="field-textarea" placeholder="VD: Biểu đồ lịch sử, bản đồ tôn giáo, biểu đồ học liệu khổ lớn cho phụ huynh homeschool Mỹ hoặc sách 1 sản phẩm có lượng search brand cao..."></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('aiDiscoverModal')">Huỷ</button>
+        <button class="btn btn-emerald" id="btnAiDiscover" onclick="runAiDiscover()">Bắt đầu Săn &amp; Phân Tích 8 Lớp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODALS
+       ============================================================ -->
+  <!-- 1. LIVE HIGH-TICKET HUNTER -->
+  <div class="modal-bg" id="huntModal" onclick="if(event.target===this)closeModal('huntModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Đi tìm kèo giá cao (Quét Live Store &amp; Google Ads)</h3>
+        <button class="btn-icon" onclick="closeModal('huntModal')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="modal-content">
+        <p style="color:var(--ink-muted); font-size:12.5px;">Công cụ truy cập trực tiếp các store trong kho dữ liệu của anh iu, tự động loại bỏ các shop bán giá thấp dưới ngưỡng chọn, hút ảnh bìa thật và kiểm tra mã nhà quảng cáo Google (AR-ID).</p>
+        <div>
+          <label class="field-label">Giá bán tối thiểu bắt buộc ($ USD)</label>
+          <select id="huntMinPrice" class="field-input">
+            <option value="35" selected>Từ $35.00 trở lên (Khuyên dùng)</option>
+            <option value="45">Từ $45.00 trở lên (Biên lãi siêu dày)</option>
+            <option value="29">Từ $29.00 trở lên</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="huntOnlyOne" checked style="width:15px; height:15px; accent-color:var(--emerald-solid);" />
+            Chỉ giữ Web 1 sản phẩm có Brand riêng (≤ 8 SKU · Loại web bán tạp hoá)
+          </label>
+        </div>
+        <div>
+          <label class="field-label">Danh sách Domain muốn kiểm tra thêm (Tuỳ chọn, mỗi dòng 1 domain)</label>
+          <textarea id="huntDomains" rows="3" class="field-textarea" placeholder="tuttletwins.com&#10;answersingenesis.org"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('huntModal')">Huỷ</button>
+        <button class="btn btn-emerald" id="btnRunHunt" onclick="runLiveHunt()">Bắt đầu quét 6 store tiếp theo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. HARVEST PUBLIC DOMAIN -->
+  <div class="modal-bg" id="harvestModal" onclick="if(event.target===this)closeModal('harvestModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Đào nguồn sách &amp; biểu đồ Public Domain (&lt;1931)</h3>
+        <button class="btn-icon" onclick="closeModal('harvestModal')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="modal-content">
+        <p style="color:var(--ink-muted); font-size:12.5px;">Tìm kiếm trực tiếp trên thư viện Internet Archive các ấn phẩm hết hạn bản quyền có lượt tải cao nhất để đóng gói thành tờ biểu đồ khổ lớn hoặc Ebook PDF.</p>
+        <div>
+          <label class="field-label">Chọn nhóm ấn phẩm</label>
+          <select id="harvestNiche" class="field-input">
+            <option value="biblical_charts">Biểu đồ Lịch sử &amp; Kinh Thánh khổ lớn</option>
+            <option value="medical_charts">Thảo dược &amp; Biểu đồ Giải phẫu cổ</option>
+            <option value="diy_blueprints">Sách Bản vẽ Mộc &amp; Nhà gỗ cổ điển</option>
+            <option value="psychology_power">Sách Tâm lý &amp; Tư duy cổ điển</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('harvestModal')">Huỷ</button>
+        <button class="btn btn-primary" onclick="runHarvest()">Đào 5 ấn phẩm mới</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. KEYWORD PLANNER 2-STEP BRIDGE -->
+  <div class="modal-bg" id="gkpModal" onclick="if(event.target===this)closeModal('gkpModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Cầu nối Google Ads Keyword Planner (Tài khoản đã chi tiêu)</h3>
+        <button class="btn-icon" onclick="closeModal('gkpModal')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="modal-content">
+        <div class="panel-box" style="background:var(--emerald-bg); border-color:var(--emerald-border);">
+          <div class="panel-head" style="margin-bottom:6px;">
+            <h4 style="color:var(--emerald-fg);">Cách A · Đồng bộ tự động thư mục <code>data/gkp_inbox/</code> (An toàn 100%)</h4>
+            <button class="btn btn-xs btn-emerald" onclick="runSyncGkpInbox()">Quét thư mục gkp_inbox</button>
+          </div>
+          <p style="font-size:12px; color:var(--ink-secondary);">Anh iu mở sẵn Google Ads Keyword Planner trên Chrome cá nhân → xuất file CSV thả vào thư mục <code>d:\3. Drop\dropship-ads-hunter\data\gkp_inbox\</code> rồi bấm nút trên (không cần nhập mật khẩu vào tool, không rủi ro khoá tài khoản).</p>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-head" style="margin-bottom:6px;">
+            <h4>Cách B · Gọi thẳng Google Ads API chính chủ (1-Click)</h4>
+            <button class="btn btn-xs btn-primary" onclick="runGadsApiFetch(0)">Lấy Volume/CPC qua API</button>
+          </div>
+          <p style="font-size:12px; color:var(--ink-muted);">Sử dụng OAuth2 Refresh Token + Developer Token của tài khoản Google Ads đã chi tiêu (cài đặt trong mục Cấu hình API) để kéo Volume thật &amp; CPC Mỹ ≥ 1,000/tháng.</p>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-head">
+            <h4>Cách C · Tải CSV hạt giống &amp; Kéo thả file kết quả trực tiếp</h4>
+            <a class="btn btn-xs" href="/api/export-seed-keywords.csv">Tải CSV hạt giống</a>
+          </div>
+          <div class="dropzone" style="margin-top:8px; padding:16px;" onclick="document.getElementById('gkpFile').click()">
+            <div style="font-weight:600; font-size:12.5px;">Bấm để chọn file CSV / TSV vừa tải từ Google Keyword Planner</div>
+            <div style="font-size:11.5px; color:var(--ink-muted); margin-top:3px;">Tự động giữ lại mọi từ khoá chính/phụ đạt ≥ 1,000 tìm kiếm/tháng</div>
+            <input type="file" id="gkpFile" accept=".csv,.tsv,.txt" style="display:none" onchange="uploadGkpFile(this)" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('gkpModal')">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. CLONE / BUILD LOCAL STORE -->
+  <div class="modal-bg" id="cloneModal" onclick="if(event.target===this)closeModal('cloneModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Dựng Website bán hàng mở trên File Local</h3>
+        <button class="btn-icon" onclick="closeModal('cloneModal')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="modal-content">
+        <p style="color:var(--ink-muted); font-size:12.5px;">Nhập link website đối thủ để bóc tách cấu trúc bán hàng, giá gói Combo và xuất ra file <code>index.html</code> chuẩn Editorial Mỹ (tự kích hoạt Claude Opus 5.5 nếu đã điền API key).</p>
+        <div>
+          <label class="field-label">URL Website đối thủ</label>
+          <input type="text" id="cloneUrl" class="field-input" placeholder="https://amazingbibletimeline.com" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('cloneModal')">Huỷ</button>
+        <button class="btn btn-primary" onclick="runCloneUrl()">Phân tích &amp; Xuất File Local</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. P&L & ROAS CALCULATOR MODAL -->
+  <div class="modal-bg" id="pnlModal" onclick="if(event.target===this)closeModal('pnlModal')">
+    <div class="modal-card" style="max-width:580px;">
+      <div class="modal-head">
+        <h3>Máy tính Lợi nhuận &amp; Break-even ROAS</h3>
+        <button class="btn-icon" onclick="closeModal('pnlModal')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="modal-content">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-xs" onclick="presetPnl(800, 50, 7.0, 35, 6.5, false)">Mẫu Vật lý Gập (Adams Map)</button>
+          <button class="btn btn-xs" onclick="presetPnl(800, 40, 4.0, 42, 6.5, true)" style="border-color:var(--amber-border); background:var(--amber-bg); color:var(--amber-fg);">Mẫu Poster Cuộn Ống &gt;30&quot; ($40)</button>
+          <button class="btn btn-xs" onclick="presetPnl(800, 48, 4.5, 0, 6.0, false)">Mẫu PDF Số (COGS 0%)</button>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div>
+            <label class="field-label">Tiền Ads / ngày: <span id="pSpendLbl" class="mono">$800</span></label>
+            <input type="range" id="pSpend" min="100" max="3000" step="50" value="800" style="width:100%" oninput="calcPnl()" />
+          </div>
+          <div>
+            <label class="field-label">AOV trung bình: <span id="pAovLbl" class="mono">$50</span></label>
+            <input type="range" id="pAov" min="25" max="120" step="1" value="50" style="width:100%" oninput="calcPnl()" />
+          </div>
+          <div>
+            <label class="field-label">ROAS đạt được: <span id="pRoasLbl" class="mono">7.0x</span></label>
+            <input type="range" id="pRoas" min="1.5" max="10" step="0.1" value="7.0" style="width:100%" oninput="calcPnl()" />
+          </div>
+          <div>
+            <label class="field-label">COGS hàng (%): <span id="pCogsLbl" class="mono">35%</span></label>
+            <input type="range" id="pCogs" min="0" max="55" step="1" value="35" style="width:100%" oninput="calcPnl()" />
+          </div>
+        </div>
+        <div style="padding:9px 11px; border-radius:8px; border:1px solid var(--amber-border); background:var(--amber-bg);">
+          <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:var(--amber-fg); cursor:pointer;">
+            <input type="checkbox" id="pTubeSurcharge" onchange="calcPnl()" style="width:15px; height:15px; accent-color:var(--amber-dot);" />
+            Cộng phụ thu USPS ống dài &gt;30&quot; (+$10/đơn)
+          </label>
+          <div id="pBreakdownNote" style="font-size:11.5px; color:var(--ink-secondary); margin-top:4px;"></div>
+        </div>
+        <div class="mini-stats" style="margin-top:4px;">
+          <div class="mini-stat"><div class="mini-stat-label">Doanh thu / ngày</div><div class="mini-stat-val num" id="pRev">$5,600</div></div>
+          <div class="mini-stat"><div class="mini-stat-label">Số đơn &amp; CPA</div><div class="mini-stat-val num" id="pOrd">112 · $7.1</div></div>
+          <div class="mini-stat"><div class="mini-stat-label">Hoà vốn ROAS</div><div class="mini-stat-val num" id="pBe">1.71x</div></div>
+          <div class="mini-stat" style="border-color:var(--emerald-border); background:var(--emerald-bg);">
+            <div class="mini-stat-label" style="color:var(--emerald-fg);">Lãi ròng / ngày</div>
+            <div class="mini-stat-val num" style="color:var(--emerald-fg);" id="pNet">$2,476</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('pnlModal')">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5B. COPYRIGHT & PUBLIC DOMAIN (<1931 / USCO / USPTO) CHECKER MODAL -->
+  <div class="modal-bg" id="copyrightModal" onclick="if(event.target===this)closeModal('copyrightModal')">
+    <div class="modal-card" style="max-width:650px;">
+      <div class="modal-head">
+        <h3>🛡️ Kiểm Tra Bản Quyền &amp; Năm Xuất Bản (&lt;1931 / USCO / USPTO)</h3>
+        <button class="btn-icon" onclick="closeModal('copyrightModal')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="modal-content" style="max-height:78vh; overflow-y:auto;">
+        <p style="color:var(--ink-muted); font-size:12.5px;">Nhập bất kỳ <b>Tên sách / Sản phẩm</b> hoặc <b>Domain đối thủ</b> để kiểm tra mốc năm xuất bản trước 1931 (Public Domain Mỹ), bóc dấu vết <code>©</code>, <code>ISBN</code>, <code>USCO Service Request</code> trên web đối thủ và mở nhanh kho tra cứu chính chủ USPTO / USCO / Internet Archive.</p>
+
+        <div>
+          <label class="field-label">Test nhanh các kèo đang kiểm toán</label>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="preset-chip" onclick="fillCopyrightPreset('Amazing Bible Timeline with World History', 'amazingbibletimeline.com')">amazingbibletimeline.com</span>
+            <span class="preset-chip" onclick="fillCopyrightPreset('Bible History Chart 45x37 Laminated', 'biblehistorychart.com')">biblehistorychart.com</span>
+            <span class="preset-chip" onclick="fillCopyrightPreset('Adams Synchronological Chart of Universal History', 'adamsmapofhistory.com')">adamsmapofhistory.com (1871)</span>
+            <span class="preset-chip" onclick="fillCopyrightPreset('The Histomap 4000 Years of World Power', 'thehistomap.com')">thehistomap.com (1931)</span>
+            <span class="preset-chip" onclick="fillCopyrightPreset('Dispensational Truth Clarence Larkin', 'clarencelarkinbooks.com')">Clarence Larkin (1918)</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label class="field-label">Tên sách / Sản phẩm cần check</label>
+            <input type="text" id="crTitleInput" class="field-input" placeholder="VD: Amazing Bible Timeline hoặc Adams Map 1871" oninput="updateCopyrightStaticLinks()" onkeydown="if(event.key==='Enter'){event.preventDefault();runCopyrightCheckModal();}" />
+          </div>
+          <div>
+            <label class="field-label">Domain đối thủ (tuỳ chọn)</label>
+            <input type="text" id="crDomainInput" class="field-input" placeholder="VD: amazingbibletimeline.com" oninput="updateCopyrightStaticLinks()" onkeydown="if(event.key==='Enter'){event.preventDefault();runCopyrightCheckModal();}" />
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-emerald" id="btnRunCopyrightCheck" onclick="runCopyrightCheckModal()">
+            🛡️ Check Bản Quyền Live (&lt;1931 / ISBN / © / USPTO)
+          </button>
+          <div class="cr-ext-links" id="crStaticLinks"></div>
+        </div>
+
+        <div id="crResultBox" style="display:none;"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('copyrightModal')">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. API SETTINGS (AI BRAIN + GOOGLE ADS API) -->
+  <div class="modal-bg" id="apiModal" onclick="if(event.target===this)closeModal('apiModal')">
+    <div class="modal-card" style="max-width:580px;">
+      <div class="modal-head">
+        <h3>Cấu hình Bộ Não AI &amp; Google Ads API</h3>
+        <button class="btn-icon" onclick="closeModal('apiModal')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="modal-content" style="max-height:76vh; overflow-y:auto;">
+        <p style="color:var(--ink-muted); font-size:12px;">Khóa API chỉ lưu cục bộ trong SQLite trên máy anh iu. Ngay cả khi chưa điền key, công cụ vẫn có sẵn Hồ sơ phân tích 8 lớp chuẩn cho toàn bộ sản phẩm.</p>
+        <div class="panel-box" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="panel-head" style="margin-bottom:0;"><h4>1. Bộ Não AI (Phân tích sâu 8 lớp &amp; Tự săn kèo mới)</h4></div>
+          <div>
+            <label class="field-label">Bộ não AI ưu tiên sử dụng</label>
+            <select id="kAiProvider" class="field-input">
+              <option value="gemini">Google Gemini 2.5 Pro (Hỗ trợ Google Search Grounding tìm web thật)</option>
+              <option value="claude">Anthropic Claude Opus 5.5 (Phân tích chiến lược &amp; dựng Web Local)</option>
+              <option value="openai">OpenAI GPT-4.1</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Gemini API Key (Google AI Studio)</label>
+            <input type="password" id="kGemini" class="field-input" placeholder="AIzaSy..." />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label class="field-label">Anthropic API Key (Claude Opus 5.5)</label>
+              <input type="password" id="kAnthropic" class="field-input" placeholder="sk-ant-..." />
+            </div>
+            <div>
+              <label class="field-label">OpenAI API Key</label>
+              <input type="password" id="kOpenai" class="field-input" placeholder="sk-..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-box" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="panel-head" style="margin-bottom:0;"><h4>2. Google Ads API Chính Chủ (Tài khoản đã chi tiêu · Tuỳ chọn)</h4></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label class="field-label">Developer Token</label>
+              <input type="password" id="kGadsDevToken" class="field-input" placeholder="Developer Token..." />
+            </div>
+            <div>
+              <label class="field-label">Customer ID (10 số)</label>
+              <input type="text" id="kGadsCustId" class="field-input" placeholder="123-456-7890" />
+            </div>
+            <div>
+              <label class="field-label">Login Customer ID (MCC nếu có)</label>
+              <input type="text" id="kGadsMccId" class="field-input" placeholder="987-654-3210" />
+            </div>
+            <div>
+              <label class="field-label">OAuth2 Client ID</label>
+              <input type="text" id="kGadsClientId" class="field-input" placeholder="...apps.googleusercontent.com" />
+            </div>
+            <div>
+              <label class="field-label">OAuth2 Client Secret</label>
+              <input type="password" id="kGadsClientSecret" class="field-input" placeholder="GOCSPX-..." />
+            </div>
+            <div>
+              <label class="field-label">OAuth2 Refresh Token</label>
+              <input type="password" id="kGadsRefreshToken" class="field-input" placeholder="1//0g..." />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('apiModal')">Huỷ</button>
+        <button class="btn btn-primary" onclick="saveApiKeys()">Lưu cấu hình</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. GOOGLE ADS TOP-1 AUTOPILOT & MULTI-AGENT CAMPAIGN CENTER (4 TABS) -->
+  <div class="modal-bg" id="top1AutopilotModal" onclick="if(event.target===this)closeModal('top1AutopilotModal')">
+    <div class="modal-card" style="max-width:1280px; width:96vw; height:92vh; display:flex; flex-direction:column;">
+      <div class="modal-head" style="background:var(--surface-subtle); padding:14px 20px; flex-shrink:0;">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <span style="font-size:18px;">🚀</span>
+          <div>
+            <h3 style="font-size:15.5px;">Trung Tâm Chiến Lược &amp; Lên Camp Top 1 (Multi-Agent Google Ads Autopilot)</h3>
+            <div style="font-size:11.5px; color:var(--ink-muted);">1 Agent Cha (<code>Top1SupervisorAgent</code>) điều phối 5 Agent Con · Dùng chung hạ tầng <b>Search Intent Arbitrage</b> &amp; GKP Thật 5 Nước Tier-1</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <select id="top1CandidateSelect" class="select-clean" style="max-width:290px; font-weight:600;" onchange="reloadTop1Autopilot()">
+            <option value="0">⭐ adamshistory.us · TK 384-322-8893 (GKP 5 Nước Thật)</option>
+          </select>
+          <select id="top1CurrencySelect" class="select-clean" onchange="reloadTop1Autopilot()">
+            <option value="SGD" selected>Tiền tệ: SGD (TK 384-322-8893 · 1 SGD ≈ $0.745)</option>
+            <option value="USD">Tiền tệ: USD ($)</option>
+          </select>
+          <button class="btn btn-emerald" id="btnRunMultiAgent" onclick="runTop1MultiAgent()">🤖 Chạy 6 Agent &amp; Đồng Bộ File</button>
+          <button class="btn btn-primary" onclick="downloadTop1Csv()">📥 Tải CSV Ads Editor</button>
+          <button class="btn-icon" onclick="closeModal('top1AutopilotModal')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+      </div>
+
+      <!-- MULTI-AGENT ORCHESTRATION LIVE STATUS BAR -->
+      <div id="top1AgentStrip" style="padding:10px 20px; border-bottom:1px solid var(--border); background:var(--surface); display:grid; grid-template-columns:repeat(6, 1fr); gap:8px; flex-shrink:0;"></div>
+
+      <!-- 4 TABS NAVIGATION -->
+      <div class="drawer-tabs" style="padding:8px 20px; flex-shrink:0;">
+        <button class="drawer-tab active" id="t1TabBtn1" onclick="switchTop1Tab(1)">Tab 1 · Kiểm Toán TK 384-322-8893 · Benchmark 8 Ảnh &amp; Pixel Shopify</button>
+        <button class="drawer-tab" id="t1TabBtn2" onclick="switchTop1Tab(2)">Tab 2 · Ma Trận GKP Thật 5 Nước (US/CA/UK/AU/NZ) &amp; Lọc Xung Đột Negative</button>
+        <button class="drawer-tab" id="t1TabBtn3" onclick="switchTop1Tab(3)">Tab 3 · Cấu Trúc Hagakure · RSA 15 Headlines/4 Desc &amp; Xuất CSV/GMC 1-Click</button>
+        <button class="drawer-tab" id="t1TabBtn4" onclick="switchTop1Tab(4)">Tab 4 · Lộ Trình Scale 5 Ngày ($100 → $1,000/ngày) &amp; Script Canh Top 1 24/7</button>
+      </div>
+
+      <!-- SCROLLABLE TAB BODY -->
+      <div id="top1TabContent" style="flex:1 1 auto; overflow-y:auto; padding:18px 20px; display:flex; flex-direction:column; gap:16px;"></div>
+
+      <div class="modal-foot" style="justify-content:space-between; flex-shrink:0;">
+        <div style="font-size:11.5px; color:var(--ink-muted);" id="top1SyncPathInfo">
+          Đồng bộ tự động tới: <code>d:\3. Drop\dropship-ads-hunter\exports\</code> &amp; <code>D:\7. Nghiên cứu + chạy GG Drop\</code>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="downloadTop1Pixel()">⚡ Tải Shopify Pixel (.js)</button>
+          <button class="btn" onclick="downloadTop1Script()">🛡️ Tải Script Canh Top 1 (.js)</button>
+          <button class="btn" onclick="downloadTop1Gmc()">🛍️ Tải Feed GMC Shopping (.tsv)</button>
+          <button class="btn btn-emerald" onclick="downloadTop1Csv()">📥 Tải CSV Google Ads Editor (.csv)</button>
+          <button class="btn" onclick="closeModal('top1AutopilotModal')">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING TOAST -->
+  <div class="toast-host" id="toast"></div>
+
+  <script>
+    let allItems = [];
+    let visibleItems = [];
+    let currentView = 'all';
+    let selectedId = null;
+    let activeDrawerTab = 'analysis';
+    let serverSettings = {};
+
+    /* ---- Theme Persistence ---- */
+    function initTheme() {
+      const saved = localStorage.getItem('hunter_theme') || 'light';
+      applyTheme(saved);
+    }
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('hunter_theme', theme);
+      document.getElementById('themeLabel').textContent = theme === 'dark' ? 'Chế độ sáng' : 'Chế độ tối (Đêm)';
+      document.getElementById('themeIcon').innerHTML = theme === 'dark'
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+        : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+
+    /* ---- Sidebar & Modals & Toast ---- */
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+      setTimeout(syncPanSlider, 200);
+    }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 4800);
+    }
+
+    /* ---- Horizontal Pan Sync ---- */
+    function panGrid(dx) {
+      document.getElementById('gridViewport').scrollBy({ left: dx, behavior: 'smooth' });
+    }
+    function slideGrid(val) {
+      const vp = document.getElementById('gridViewport');
+      vp.scrollLeft = (val / 1000) * Math.max(1, vp.scrollWidth - vp.clientWidth);
+    }
+    function syncPanSlider() {
+      const vp = document.getElementById('gridViewport');
+      const max = Math.max(1, vp.scrollWidth - vp.clientWidth);
+      document.getElementById('panSlider').value = Math.round((vp.scrollLeft / max) * 1000);
+    }
+    window.addEventListener('resize', syncPanSlider);
+
+    /* ---- Keyboard Shortcuts (Ctrl+K, Esc, Up/Down in Drawer) ---- */
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('qSearch').focus();
+      } else if (e.key === 'Escape') {
+        closeDrawer();
+        document.querySelectorAll('.modal-bg.open').forEach(m => m.classList.remove('open'));
+      } else if (selectedId !== null && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        if (e.key === 'ArrowDown') { e.preventDefault(); stepDrawer(1); }
+        if (e.key === 'ArrowUp') { e.preventDefault(); stepDrawer(-1); }
+      }
+    });
+
+    function cleanDom(d) {
+      return (d || '').replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0].trim();
+    }
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    function safeJsonParse(str, fallback) {
+      if (!str || typeof str !== 'string') return fallback;
+      try { return JSON.parse(str); } catch (_) { return fallback; }
+    }
+    function handleImgError(img) {
+      img.style.display = 'none';
+      if (img.parentElement) {
+        img.parentElement.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>';
+      }
+    }
+
+    function isVerifiedEmptyGads(it) {
+      return !it.gads_ar_id && /(0 mẫu|bỏ trống|0 ads)/i.test(it.google_search_ads || '');
+    }
+
+    function getProductFormBadge(it) {
+      const pf = it.product_form || 'hybrid_physical_dominant';
+      const cost = Number(it.unit_cost_est || 0);
+      if (pf === 'physical_chart') {
+        return { cls: 'tag-teal', text: `Biểu đồ khổ lớn · ~$${cost.toFixed(1)}`, short: 'Biểu đồ vật lý chủ lực' };
+      }
+      if (pf === 'hybrid_physical_dominant') {
+        return { cls: 'tag-blue', text: `Vật lý mạnh + PDF · ~$${cost.toFixed(1)}`, short: 'Bản in vật lý bán mạnh hơn + kèm PDF' };
+      }
+      if (pf === 'physical_book_kit') {
+        return { cls: 'tag-amber', text: `Sách/Kit vật lý · ~$${cost.toFixed(1)}`, short: 'Sách bìa cứng / Bộ kit vật lý 100%' };
+      }
+      return { cls: 'tag-emerald', text: '100% PDF $0', short: '100% File số PDF/Blueprint tải ngay' };
+    }
+
+    function resolveCheckUrls(urlsObj, titleOrQuery, domainText) {
+      const u = (typeof urlsObj === 'string') ? safeJsonParse(urlsObj, {}) : (urlsObj || {});
+      const qRaw = (titleOrQuery || domainText || '').replace(/\[.*?\]/g, '').trim();
+      const qShort = qRaw.split('—')[0].trim() || domainText || '';
+      const enc = encodeURIComponent(qShort);
+      const uspto = u.uspto || u.uspto_url || u.trademark || `https://tmsearch.uspto.gov/search/search-information?query=${enc}`;
+      const usco = u.usco || u.usco_url || u.copyright || u.copyright_office || `https://publicrecords.copyright.gov/search?query=${enc}`;
+      const archive = u.archive_pd || u.archive || u.archive_url || u.internet_archive || `https://archive.org/search?query=${encodeURIComponent(qShort + ' date:[1500 TO 1930]')}`;
+      return { uspto, usco, archive };
+    }
+
+    function extractCopyrightSignals(detailText, rawSignals) {
+      const out = Array.isArray(rawSignals) ? rawSignals.map(s => String(s).trim()).filter(Boolean) : [];
+      const txt = String(detailText || '');
+      const patterns = [
+        /Copyright\s+\d{4}/gi,
+        /©\s*\d{4}/gi,
+        /ISBN[\s:#-]*[0-9Xx-]{8,}/gi,
+        /USCO[^\n,;|)]+/gi,
+        /Service\s*Request\s*#?:?\s*[\d-]+/gi,
+        /Class\s+[IVX]+,?\s*No\.?\s*\d+/gi,
+        /McFate\s+1931/gi,
+        /PD\s*(?:<|trước\s*)?1931/gi,
+        /01\/01\/2027/gi
+      ];
+      patterns.forEach(rx => {
+        const matches = txt.match(rx);
+        if (matches) {
+          matches.forEach(m => {
+            const clean = m.trim();
+            if (clean && !out.some(x => x.toLowerCase() === clean.toLowerCase())) out.push(clean);
+          });
+        }
+      });
+      return out.slice(0, 8);
+    }
+
+    function getCopyrightTier(it) {
+      const t = (it.copyright_tier || '').trim();
+      if (t === 'public_domain' || t === 'clean_self_package' || t === 'copyrighted_modern') return t;
+      const dom = cleanDom(it.competitor_domain).toLowerCase();
+      if (dom === 'amazingbibletimeline.com' || dom === 'biblehistorychart.com' || dom === 'thehistomap.com') {
+        return 'copyrighted_modern';
+      }
+      const cs = `${it.copyright_status || ''} ${it.pub_year || ''}`.toLowerCase();
+      if (/có bản quyền|copyright\s*20|©\s*20|usco|mở pd 01\/01\/2027|registered trademark|bản quyền/i.test(cs) && !/100%|sạch|public domain 18|19[0-2]\d|<1931|<1930/i.test(cs)) {
+        return 'copyrighted_modern';
+      }
+      if (/public domain|pd\s*<|pd\s*18|pd\s*19|<1931|<1930|\b18\d\d\b|\b19[0-2]\d\b/i.test(cs)) {
+        return 'public_domain';
+      }
+      return 'clean_self_package';
+    }
+
+    function getCopyrightMeta(it) {
+      const tier = getCopyrightTier(it);
+      const yrNum = it.pub_year_num ? Number(it.pub_year_num) : 0;
+      const defaultLbl = tier === 'public_domain'
+        ? (yrNum > 0 && yrNum < 1931 ? `PD ${yrNum} · Sạch 100%` : 'PD <1931 · Sạch 100%')
+        : (tier === 'copyrighted_modern'
+            ? (yrNum > 0 ? `Có Bản Quyền (${yrNum})` : 'Có Bản Quyền')
+            : 'Tự đóng gói · Sạch');
+      const label = (it.copyright_badge_label || '').trim() || defaultLbl;
+      const cls = tier === 'public_domain' ? 'tag-teal' : (tier === 'copyrighted_modern' ? 'tag-danger' : 'tag-blue');
+      const dotCls = tier === 'public_domain' ? 'dot-emerald' : (tier === 'copyrighted_modern' ? 'dot-danger' : '');
+      const cpInfo = (it.copyright_info && typeof it.copyright_info === 'object') ? it.copyright_info : {};
+      const detail = (it.copyright_detail || cpInfo.copyright_detail || it.copyright_status || it.pub_year || 'Chưa kiểm tra chi tiết').trim();
+      const urls = resolveCheckUrls(it.check_urls || cpInfo.check_urls || it.copyright_check_urls, it.title, cleanDom(it.competitor_domain));
+      const signals = extractCopyrightSignals(detail, cpInfo.live_signals || it.live_signals);
+      return { tier, label, cls, dotCls, detail, yrNum, urls, signals };
+    }
+
+    function getWaveMeta(it) {
+      const w = String(it.launch_wave || '').trim();
+      if (!w) return null;
+      if (/đợt 1/i.test(w)) return { label: w, cls: 'tag-emerald' };
+      if (/đợt 2/i.test(w)) return { label: w, cls: 'tag-blue' };
+      if (/đợt 3/i.test(w)) return { label: w, cls: 'tag-neutral' };
+      return { label: w, cls: 'tag-amber' };
+    }
+
+    function getCpcDisplay(it) {
+      if (it.cpc_range) return String(it.cpc_range);
+      const isGkp = it.volume_source === 'gkp_csv' || it.volume_source === 'gads_api';
+      const kws = (it.keywords || []).map(k => Number(k.cpc || 0)).filter(c => c > 0);
+      if (isGkp && kws.length >= 2) {
+        const minC = Math.min(...kws);
+        const maxC = Math.max(...kws);
+        if (maxC - minC >= 0.05) return `$${minC.toFixed(2)}–$${maxC.toFixed(2)}`;
+      }
+      return `$${Number(it.avg_cpc || 0).toFixed(2)}`;
+    }
+
+    function matchesView(it, view) {
+      if (view === 'all') return true;
+      if (view === 'starred') return Number(it.is_starred) === 1;
+      if (view === 'clean_legal') return getCopyrightTier(it) !== 'copyrighted_modern';
+      if (view === 'pd_only') return getCopyrightTier(it) === 'public_domain';
+      if (view === 'wave_1') return String(it.launch_wave || '').trim() === 'Đợt 1';
+      if (view === 'gkp_real') return it.volume_source === 'gkp_csv' || it.volume_source === 'gads_api';
+      if (view === 'adams_fit') return (it.adams_similarity_score || 0) >= 85;
+      if (view === 'one_product') return Boolean(it.is_one_product);
+      if (view === 'one_sku_strict') return Boolean(it.is_one_product) && (it.sku_count || 1) === 1;
+      if (view === 'form_chart') return it.product_form === 'physical_chart';
+      if (view === 'form_hybrid') return it.product_form === 'hybrid_physical_dominant';
+      if (view === 'form_book') return it.product_form === 'physical_book_kit';
+      if (view === 'form_pdf') return it.product_form === 'digital_only_pdf';
+      if (view === 'open_search') return isVerifiedEmptyGads(it);
+      if (view === 'live_gads') return Boolean(it.gads_ar_id);
+      if (view === 'built_site') return Boolean(it.local_preview_url);
+      return true;
+    }
+
+    /* ---- Data & Filtering ---- */
+    async function loadCandidates() {
+      const res = await fetch('/api/candidates');
+      const d = await res.json();
+      allItems = d.items || [];
+      serverSettings = d.settings || {};
+      if (serverSettings.ai_provider) {
+        document.getElementById('kAiProvider').value = serverSettings.ai_provider;
+      }
+      if (serverSettings.gads_customer_id) {
+        document.getElementById('kGadsCustId').value = serverSettings.gads_customer_id;
+      }
+      if (serverSettings.gads_login_customer_id) {
+        document.getElementById('kGadsMccId').value = serverSettings.gads_login_customer_id;
+      }
+      updateSidebarCounts();
+      render();
+      if (selectedId !== null) {
+        const still = allItems.find(x => x.id === selectedId);
+        if (still) renderDrawer(still); else closeDrawer();
+      }
+    }
+
+    function updateSidebarCounts() {
+      const cnt = (v) => allItems.filter(i => matchesView(i, v)).length;
+      const mapIds = [
+        ['cnt-all', 'all'],
+        ['cnt-starred', 'starred'],
+        ['cnt-clean-legal', 'clean_legal'],
+        ['cnt-pd-only', 'pd_only'],
+        ['cnt-wave1', 'wave_1'],
+        ['cnt-gkp-real', 'gkp_real'],
+        ['cnt-adams', 'adams_fit'],
+        ['cnt-oneprod', 'one_product'],
+        ['cnt-high', 'one_sku_strict'],
+        ['cnt-chart', 'form_chart'],
+        ['cnt-hybrid', 'form_hybrid'],
+        ['cnt-book', 'form_book'],
+        ['cnt-pdf', 'form_pdf'],
+        ['cnt-open', 'open_search'],
+        ['cnt-live', 'live_gads'],
+        ['cnt-site', 'built_site'],
+        ['qcnt-all', 'all'],
+        ['qcnt-starred', 'starred'],
+        ['qcnt-wave1', 'wave_1'],
+        ['qcnt-clean', 'clean_legal'],
+        ['qcnt-gkp', 'gkp_real'],
+        ['qcnt-pdf', 'form_pdf'],
+        ['qcnt-chart', 'form_chart']
+      ];
+      mapIds.forEach(([elId, viewName]) => {
+        const el = document.getElementById(elId);
+        if (el) el.textContent = cnt(viewName);
+      });
+    }
+
+    function setView(view) {
+      currentView = view;
+      document.querySelectorAll('#viewNav .nav-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.view === view);
+      });
+      document.querySelectorAll('#quickFilterBar .qpill').forEach(el => {
+        el.classList.toggle('active', el.dataset.view === view);
+      });
+      render();
+    }
+
+    function render() {
+      const q = document.getElementById('qSearch').value.toLowerCase().trim();
+      const sort = document.getElementById('sortBy').value;
+
+      visibleItems = allItems.filter(it => {
+        if (!matchesView(it, currentView)) return false;
+        if (q) {
+          const hay = [
+            it.title, it.competitor_domain, it.niche, it.physical_strength_note,
+            it.copyright_detail, it.copyright_badge_label, it.copyright_status,
+            it.pub_year, it.launch_wave, it.gads_advertiser,
+            it.priority_rank ? `#${it.priority_rank}` : `#${it.id}`,
+            (it.keywords || []).map(k => k.keyword).join(' ')
+          ].filter(Boolean).join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      visibleItems.sort((a, b) => {
+        if (sort === 'starred_first') {
+          const sDiff = (Number(b.is_starred) === 1 ? 1 : 0) - (Number(a.is_starred) === 1 ? 1 : 0);
+          if (sDiff !== 0) return sDiff;
+          const ra = Number(a.priority_rank || 0) > 0 ? Number(a.priority_rank) : 9999;
+          const rb = Number(b.priority_rank || 0) > 0 ? Number(b.priority_rank) : 9999;
+          if (ra !== rb) return ra - rb;
+          return (b.adams_similarity_score || 0) - (a.adams_similarity_score || 0) || (b.win_score || 0) - (a.win_score || 0);
+        }
+        if (sort === 'rank_asc') {
+          const ra = Number(a.priority_rank || 0) > 0 ? Number(a.priority_rank) : 9999;
+          const rb = Number(b.priority_rank || 0) > 0 ? Number(b.priority_rank) : 9999;
+          if (ra !== rb) return ra - rb;
+          return (b.win_score || 0) - (a.win_score || 0);
+        }
+        if (sort === 'adams_desc') return (b.adams_similarity_score || 0) - (a.adams_similarity_score || 0) || (b.win_score || 0) - (a.win_score || 0);
+        if (sort === 'price_desc') return (b.sale_price||0) - (a.sale_price||0);
+        if (sort === 'vol_desc') return (b.total_volume||0) - (a.total_volume||0);
+        if (sort === 'cpc_asc') return ((a.avg_cpc||99) - (b.avg_cpc||99));
+        return (b.win_score||0) - (a.win_score||0) || (b.adams_similarity_score || 0) - (a.adams_similarity_score || 0);
+      });
+
+      // Update KPIs
+      document.getElementById('kpiCount').textContent = visibleItems.length;
+      const cleanEl = document.getElementById('kpiClean');
+      if (cleanEl) cleanEl.textContent = visibleItems.filter(x => getCopyrightTier(x) !== 'copyrighted_modern').length;
+      const gkpEl = document.getElementById('kpiGkpReal');
+      if (gkpEl) gkpEl.textContent = visibleItems.filter(x => x.volume_source === 'gkp_csv' || x.volume_source === 'gads_api').length;
+      const avgP = visibleItems.length ? visibleItems.reduce((s, x) => s + Number(x.sale_price||0), 0) / visibleItems.length : 0;
+      document.getElementById('kpiPrice').textContent = '$' + avgP.toFixed(0);
+      document.getElementById('kpiLive').textContent = visibleItems.filter(x => Boolean(x.gads_ar_id)).length;
+
+      const tbody = document.getElementById('gridBody');
+      if (visibleItems.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9"><div class="empty-state">Không có sản phẩm nào khớp bộ lọc hiện tại.</div></td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = visibleItems.map(it => {
+        const dom = cleanDom(it.competitor_domain);
+        const brandQ = it.fb_brand_query || it.title.split('—')[0].replace(/\[.*?\]/g, '').trim();
+        const gadsUrl = it.gads_ar_id ? `https://adstransparency.google.com/advertiser/${it.gads_ar_id}?region=US` : `https://adstransparency.google.com/?region=US&q=${encodeURIComponent(dom)}`;
+        const fbBrandUrl = `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&media_type=all&q=${encodeURIComponent('"' + brandQ + '"')}&search_type=keyword_exact_phrase`;
+        const fbDomUrl = `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&media_type=all&q=${encodeURIComponent(dom)}&search_type=keyword_unordered`;
+        const mainKw = (it.keywords && it.keywords[0]) ? it.keywords[0].keyword : brandQ;
+        const gShopUrl = `https://www.google.com/search?tbm=shop&gl=us&hl=en&q=${encodeURIComponent(mainKw)}`;
+
+        const formBadge = getProductFormBadge(it);
+        const crMeta = getCopyrightMeta(it);
+        const waveMeta = getWaveMeta(it);
+        const isStarred = Number(it.is_starred) === 1;
+        const rankNum = Number(it.priority_rank || 0) > 0 ? it.priority_rank : it.id;
+
+        const bundleTxt = (it.max_bundle_price && it.max_bundle_price > it.sale_price) ? `Gói max $${Number(it.max_bundle_price).toFixed(0)}` : `AOV ~$${Number(it.target_aov||50).toFixed(0)}`;
+        const rowCls = [selectedId === it.id ? 'selected' : '', isStarred ? 'row-starred' : ''].filter(Boolean).join(' ');
+
+        const shortGads = (it.google_search_ads || '').replace(/\s*\(.*?\)/g, '').trim() || 'Live Ads';
+        const gadsTag = it.gads_ar_id
+          ? `<a class="tag tag-amber" href="${gadsUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="${esc(it.google_search_ads)}"><span class="dot dot-amber"></span>${esc(shortGads)}</a>`
+          : (isVerifiedEmptyGads(it)
+              ? `<a class="tag tag-emerald" href="${gadsUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span class="dot dot-emerald"></span>Bỏ trống</a>`
+              : `<a class="tag tag-neutral" href="${gadsUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Mở Google Ads Transparency kiểm tra domain ${esc(dom)}">Kiểm tra GAds ↗</a>`);
+
+        const webBtn = it.local_preview_url
+          ? `<a class="btn btn-xs btn-emerald" href="${it.local_preview_url}" target="_blank" onclick="event.stopPropagation()">Mở Web ↗</a>`
+          : `<button class="btn btn-xs btn-primary" onclick="event.stopPropagation(); buildStore(${it.id})">Dựng Web</button>`;
+
+        const skuPillTxt = it.store_scope === 'pd_raw_archive' ? 'PD <1931' : `${it.sku_count || 1} SP`;
+        const isGkpReal = it.volume_source === 'gkp_csv' || it.volume_source === 'gads_api';
+        const volBadge = isGkpReal
+          ? `<span class="tag tag-gkp-real" title="Số liệu thật từ Google Ads Keyword Planner (TK 384-322-8893)"><span class="dot dot-white"></span>GKP THẬT</span>`
+          : `<span class="tag tag-neutral" style="padding:1px 6px; font-size:10px;" title="Số ước tính tham chiếu (chưa check GKP)">Ước tính</span>`;
+        const cpcDisplay = getCpcDisplay(it);
+
+        const tubeWarnHtml = Number(it.usps_tube_surcharge) === 1
+          ? `<div><span class="tube-warn" title="Kích thước đóng ống vượt 30 inch bị USPS Ground Advantage thu thêm +$10/đơn">⚠ Ống &gt;30&quot; (+$10 ship)</span></div>`
+          : '';
+
+        const waveHtml = waveMeta
+          ? `<span class="tag ${waveMeta.cls}" style="padding:0 5px; font-size:10px; font-weight:700;">${esc(waveMeta.label)}</span>`
+          : '';
+
+        const adamsScore = it.adams_similarity_score || 85;
+        const winScore = it.win_score || 0;
+
+        return `
+          <tr class="${rowCls}" onclick="openDrawer(${it.id})">
+            <!-- 1. # / ★ & Sản phẩm -->
+            <td class="sticky-col">
+              <div class="prod-cell">
+                <div class="pin-stack">
+                  <button class="star-btn ${isStarred ? 'starred' : ''}" onclick="event.stopPropagation(); toggleStar(${it.id})" title="${isStarred ? 'Bỏ ghim ★ Quan Tâm' : 'Ghim ★ Kèo Quan Tâm'}">${isStarred ? '★' : '☆'}</button>
+                  <span class="rank-pill" title="Hạng #${rankNum} (ID DB: ${it.id})">#${rankNum}</span>
+                </div>
+                <div class="thumb-wrap">
+                  <img src="${esc(it.image_url)}" alt="" loading="lazy" onerror="handleImgError(this)" />
+                </div>
+                <div style="min-width:0; flex:1;">
+                  <div class="prod-title" title="${esc(it.title)}">${esc(it.title)}</div>
+                  <div class="prod-meta">
+                    ${waveHtml}
+                    <span class="tag tag-neutral" style="padding:0 5px; font-size:10px; font-weight:600;">${esc(skuPillTxt)}</span>
+                    <a class="domain-anchor" href="https://${esc(it.competitor_domain)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(dom)}</a>
+                  </div>
+                </div>
+              </div>
+            </td>
+
+            <!-- 2. Bản quyền & Năm XB -->
+            <td style="min-width:195px; max-width:235px;">
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                <span class="tag ${crMeta.cls}" style="padding:2px 8px; font-size:11px; font-weight:700;">
+                  ${crMeta.dotCls ? `<span class="dot ${crMeta.dotCls}"></span>` : ''}${esc(crMeta.label)}
+                </span>
+                <button class="btn-icon" style="width:22px; height:22px; border:1px solid var(--border); background:var(--surface);" onclick="event.stopPropagation(); openCopyrightModalForCandidate(${it.id})" title="Kiểm tra lại Bản Quyền Live (&lt;1931 / USCO / USPTO)">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </button>
+              </div>
+              <div class="legal-detail-txt" title="${esc(crMeta.detail)}">${esc(crMeta.detail)}</div>
+            </td>
+
+            <!-- 3. Giá & Cấu trúc Cost -->
+            <td class="num" style="text-align:right; white-space:nowrap;" title="${esc(it.physical_strength_note || formBadge.short)}">
+              <div class="price-main">$${Number(it.sale_price||0).toFixed(2)}</div>
+              <div class="price-sub">${bundleTxt}</div>
+              <div style="margin-top:4px;"><span class="tag ${formBadge.cls}" style="padding:1px 6px; font-size:10.5px;">${esc(formBadge.text)}</span></div>
+              ${tubeWarnHtml}
+            </td>
+
+            <!-- 4. Cầu Tìm Kiếm & CPC -->
+            <td class="num" style="text-align:right; white-space:nowrap;">
+              <div style="display:flex; align-items:center; justify-content:flex-end; gap:6px;">
+                <span style="font-weight:700; font-size:13.5px; color:${isGkpReal ? 'var(--emerald-fg)' : 'var(--ink)'};">${Number(it.total_volume||0).toLocaleString()}</span>
+                ${volBadge}
+              </div>
+              <div style="font-size:11.5px; color:var(--ink-muted); margin-top:4px;">CPC ${esc(cpcDisplay)} · ${esc((it.primary_market || 'US').split(',')[0])}</div>
+            </td>
+
+            <!-- 5. Google Ads Live -->
+            <td style="min-width:135px; max-width:165px;">
+              ${gadsTag}
+              <div style="font-size:11px; color:var(--ink-muted); margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${esc(it.gads_advertiser || 'Chưa rõ Advertiser')}">${esc(it.gads_advertiser || 'Chưa có Advertiser')}</div>
+            </td>
+
+            <!-- 6. Meta Ad Library -->
+            <td style="min-width:145px; max-width:170px;">
+              <div style="display:flex; align-items:center; gap:4px;">
+                <a class="tag tag-blue" href="${fbBrandUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Mở FB Ad Library cho '${esc(brandQ)}'">Theo Tên ↗</a>
+                <a class="tag tag-neutral" href="${fbDomUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Mở FB Ad Library cho domain ${esc(dom)}">Domain</a>
+              </div>
+              <div style="font-size:11px; color:var(--ink-muted); margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${esc(it.fb_ads_status || brandQ)}">${esc(it.fb_ads_status || brandQ)}</div>
+            </td>
+
+            <!-- 7. Doanh thu ước tính -->
+            <td style="min-width:155px; max-width:185px;">
+              <div class="num" style="font-size:12px; font-weight:600; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${esc(it.est_monthly_revenue || '—')}">${esc(it.est_monthly_revenue || '—')}</div>
+              <div style="margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                <a class="domain-anchor" style="font-size:11px; color:var(--ink-muted);" href="${gShopUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="${esc(it.shopping_price || it.google_shopping_ads)}">Shopping: ${esc(it.shopping_price || it.google_shopping_ads || 'Kiểm tra')} ↗</a>
+              </div>
+            </td>
+
+            <!-- 8. Điểm Adams / Win -->
+            <td class="num" style="white-space:nowrap; text-align:right;">
+              <div class="score-wrap">
+                <div class="score-track" style="width:42px;"><div class="score-fill" style="width:${Math.min(100, adamsScore)}%"></div></div>
+                <span class="score-num" style="color:var(--emerald-fg);">Adams ${adamsScore}đ</span>
+              </div>
+              <div style="font-size:11px; color:var(--ink-muted); font-weight:600; margin-top:3px;">Win ${winScore}/100</div>
+            </td>
+
+            <!-- 9. Thao tác -->
+            <td style="white-space:nowrap;">
+              <div class="row-actions">
+                ${webBtn}
+                <button class="btn btn-xs btn-emerald" onclick="event.stopPropagation(); openTop1Autopilot(${it.id})" title="Mở Multi-Agent Research Từ Khoá &amp; Lên Camp Google Ads cho sản phẩm này">🚀</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      setTimeout(syncPanSlider, 40);
+    }
+
+    /* ---- Star Toggle (v4.2) ---- */
+    async function toggleStar(cid) {
+      try {
+        const res = await fetch('/api/toggle-star', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ candidate_id: cid })
+        });
+        const d = await res.json();
+        if (d.error) { toast('Lỗi gắn sao: ' + d.error); return; }
+        if (d.items) {
+          allItems = d.items;
+        } else {
+          const item = allItems.find(x => x.id === cid);
+          if (item) item.is_starred = Number(item.is_starred) === 1 ? 0 : 1;
+        }
+        updateSidebarCounts();
+        render();
+        if (selectedId === cid) {
+          const updated = allItems.find(x => x.id === cid);
+          if (updated) renderDrawer(updated);
+        }
+        const cur = allItems.find(x => x.id === cid);
+        toast(cur && Number(cur.is_starred) === 1 ? '★ Đã ghim vào danh sách Quan Tâm!' : '☆ Đã bỏ ghim khỏi danh sách Quan Tâm');
+      } catch (e) {
+        toast('Không kết nối được /api/toggle-star: ' + e.message);
+      }
+    }
+
+    /* ---- Copyright Checker Modal & Live Check (v4.2) ---- */
+    let currentCopyrightCid = 0;
+
+    function updateCopyrightStaticLinks() {
+      const title = (document.getElementById('crTitleInput')?.value || '').trim();
+      const domain = cleanDom(document.getElementById('crDomainInput')?.value || '');
+      const urls = resolveCheckUrls(null, title, domain);
+      const box = document.getElementById('crStaticLinks');
+      if (!box) return;
+      box.innerHTML = `
+        <a class="btn btn-xs" href="${urls.uspto}" target="_blank" rel="noopener">USPTO Trademark ↗</a>
+        <a class="btn btn-xs" href="${urls.usco}" target="_blank" rel="noopener">U.S. Copyright Office ↗</a>
+        <a class="btn btn-xs" href="${urls.archive}" target="_blank" rel="noopener">Internet Archive (&lt;1931) ↗</a>
+      `;
+    }
+
+    function fillCopyrightPreset(title, domain) {
+      currentCopyrightCid = 0;
+      document.getElementById('crTitleInput').value = title;
+      document.getElementById('crDomainInput').value = domain;
+      updateCopyrightStaticLinks();
+      runCopyrightCheckModal();
+    }
+
+    function openCopyrightModal(title = '', domain = '', cid = 0, existingResult = null) {
+      currentCopyrightCid = cid || 0;
+      document.getElementById('crTitleInput').value = title || '';
+      document.getElementById('crDomainInput').value = domain || '';
+      updateCopyrightStaticLinks();
+      const box = document.getElementById('crResultBox');
+      if (existingResult) {
+        renderCopyrightResult(existingResult);
+      } else {
+        box.style.display = 'none';
+        box.innerHTML = '';
+      }
+      openModal('copyrightModal');
+    }
+
+    function openCopyrightModalForCandidate(cid) {
+      const it = allItems.find(x => x.id === cid);
+      if (!it) { openCopyrightModal(); return; }
+      const cr = getCopyrightMeta(it);
+      openCopyrightModal(it.title, cleanDom(it.competitor_domain), it.id, {
+        copyright_tier: cr.tier,
+        pub_year_num: cr.yrNum,
+        copyright_badge_label: cr.label,
+        copyright_detail: cr.detail,
+        check_urls: cr.urls
+      });
+    }
+
+    function renderCopyrightResult(result) {
+      const box = document.getElementById('crResultBox');
+      if (!box || !result) return;
+      const tier = result.copyright_tier || 'clean_self_package';
+      const tierCls = tier === 'public_domain' ? 'tier-pd' : (tier === 'copyrighted_modern' ? 'tier-danger' : 'tier-clean');
+      const badgeCls = tier === 'public_domain' ? 'tag-teal' : (tier === 'copyrighted_modern' ? 'tag-danger' : 'tag-blue');
+      const verdictText = result.copyright_badge_label || (
+        tier === 'public_domain' ? 'PD <1931 · Sạch 100%'
+        : (tier === 'copyrighted_modern' ? 'Có Bản Quyền (Cấm sao chép nguyên bản)' : 'Tự đóng gói · Sạch')
+      );
+      const yrText = result.pub_year_num ? `Năm XB ghi nhận: <b>${esc(result.pub_year_num)}</b>` : 'Chưa chốt năm XB cụ thể';
+      const detail = result.copyright_detail || result.detail || 'Không có ghi chú chi tiết.';
+      const signals = extractCopyrightSignals(detail, result.live_signals || result.detected_signals || result.signals || result.evidence);
+      const urls = resolveCheckUrls(result.check_urls || result.copyright_check_urls, document.getElementById('crTitleInput')?.value, document.getElementById('crDomainInput')?.value);
+
+      const sigHtml = signals.length
+        ? `<div class="cr-signal-list">${signals.map(s => `<span class="tag ${tier === 'copyrighted_modern' ? 'tag-danger' : 'tag-neutral'} mono" style="font-size:11px;">${esc(s)}</span>`).join('')}</div>`
+        : '';
+
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div class="cr-verdict-card ${tierCls}">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <span class="tag ${badgeCls}" style="font-size:12px; font-weight:700;">${esc(verdictText)}</span>
+            <span style="font-size:12px; color:var(--ink-secondary);">${yrText}</span>
+          </div>
+          <div style="font-size:12.5px; line-height:1.55; color:var(--ink); font-weight:500;">${esc(detail)}</div>
+          ${sigHtml}
+          <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:11px; color:var(--ink-muted); font-weight:600;">Đối chiếu trực tiếp kho chính phủ Mỹ &amp; Archive:</span>
+            <div class="cr-ext-links">
+              <a class="btn btn-xs" href="${urls.uspto}" target="_blank" rel="noopener">USPTO Trademark ↗</a>
+              <a class="btn btn-xs" href="${urls.usco}" target="_blank" rel="noopener">U.S. Copyright Office ↗</a>
+              <a class="btn btn-xs btn-emerald" href="${urls.archive}" target="_blank" rel="noopener">Internet Archive (&lt;1931) ↗</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function runCopyrightCheckModal() {
+      const btn = document.getElementById('btnRunCopyrightCheck');
+      const title = document.getElementById('crTitleInput').value.trim();
+      const domain = cleanDom(document.getElementById('crDomainInput').value.trim());
+      if (!title && !domain) {
+        toast('Anh iu nhập Tên sách/Sản phẩm hoặc Domain đối thủ trước nhé!');
+        return;
+      }
+      updateCopyrightStaticLinks();
+      btn.disabled = true;
+      btn.textContent = 'Đang quét bản quyền Live (<1931 / © / USCO)...';
+      try {
+        const payload = { domain, title, fetch_live: true };
+        if (currentCopyrightCid > 0) payload.candidate_id = currentCopyrightCid;
+        const res = await fetch('/api/check-copyright', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(payload)
+        });
+        const d = await res.json();
+        if (d.error) { toast('Lỗi kiểm tra bản quyền: ' + d.error); return; }
+        if (d.result) renderCopyrightResult(d.result);
+        if (d.items) {
+          allItems = d.items;
+          updateSidebarCounts();
+          render();
+          if (selectedId && currentCopyrightCid === selectedId) {
+            const u = allItems.find(x => x.id === selectedId);
+            if (u) renderDrawer(u);
+          }
+        }
+        toast('Đã hoàn tất kiểm tra bản quyền & năm xuất bản!');
+      } catch (e) {
+        toast('Không gọi được /api/check-copyright: ' + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🛡️ Check Bản Quyền Live (<1931 / ISBN / © / USPTO)';
+      }
+    }
+
+    async function recheckCandidateCopyright(cid) {
+      const it = allItems.find(x => x.id === cid);
+      if (!it) return;
+      const btn = document.getElementById('btnDrawerRecheckCr');
+      if (btn) { btn.disabled = true; btn.textContent = 'Đang check Live...'; }
+      toast('Đang cào dấu vết bản quyền (<1931 / ISBN / © / USCO) cho ' + cleanDom(it.competitor_domain) + '...');
+      try {
+        const res = await fetch('/api/check-copyright', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            candidate_id: cid,
+            domain: cleanDom(it.competitor_domain),
+            title: it.title,
+            fetch_live: true
+          })
+        });
+        const d = await res.json();
+        if (d.error) { toast('Lỗi check bản quyền: ' + d.error); return; }
+        if (d.items) {
+          allItems = d.items;
+          updateSidebarCounts();
+          render();
+          const u = allItems.find(x => x.id === cid);
+          if (u) renderDrawer(u);
+        }
+        toast('Đã cập nhật Hồ sơ Bản quyền: ' + (d.result?.copyright_badge_label || 'Xong'));
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🛡️ Check lại Bản Quyền Live'; }
+      }
+    }
+
+    /* ---- Slide-Over Inspector Drawer (2-Tab 8-Layer Deep Analysis) ---- */
+    function switchDrawerTab(tab) {
+      activeDrawerTab = tab;
+      document.getElementById('dTabAnalysis').classList.toggle('active', tab === 'analysis');
+      document.getElementById('dTabOps').classList.toggle('active', tab === 'ops');
+      const it = allItems.find(x => x.id === selectedId);
+      if (it) renderDrawer(it);
+    }
+
+    function openDrawer(id) {
+      const it = allItems.find(x => x.id === id);
+      if (!it) return;
+      selectedId = id;
+      render();
+      renderDrawer(it);
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('drawerOverlay').classList.add('open');
+    }
+    function closeDrawer() {
+      selectedId = null;
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('drawerOverlay').classList.remove('open');
+      render();
+    }
+    function stepDrawer(delta) {
+      if (selectedId === null || !visibleItems.length) return;
+      const idx = visibleItems.findIndex(x => x.id === selectedId);
+      const next = visibleItems[idx + delta];
+      if (next) openDrawer(next.id);
+    }
+
+    function renderDrawer(it) {
+      const rankNum = Number(it.priority_rank || 0) > 0 ? it.priority_rank : it.id;
+      const isStarred = Number(it.is_starred) === 1;
+      document.getElementById('drawerIdTag').textContent = `#${rankNum} (ID ${it.id}) · Khớp Adams ${it.adams_similarity_score || 85}/100`;
+      const dom = cleanDom(it.competitor_domain);
+      const aov = Number(it.target_aov || it.sale_price || 50);
+      const tubeCost = Number(it.usps_tube_surcharge) === 1 ? 10.0 : 0.0;
+      const cost = Number(it.unit_cost_est || 0);
+      const fee = aov * 0.065;
+      const grossProfit = Math.max(0, aov - cost - fee - tubeCost);
+      const beRoas = grossProfit > 1 ? (aov / grossProfit).toFixed(2) + 'x' : '—';
+      const formBadge = getProductFormBadge(it);
+      const crMeta = getCopyrightMeta(it);
+      const waveMeta = getWaveMeta(it);
+      const an = it.analysis || {};
+      const plats = an.ad_platforms || {};
+      const aud = an.target_audience || {};
+
+      const heroHtml = `
+        <div class="drawer-hero">
+          <img class="drawer-thumb" src="${esc(it.image_url)}" onerror="this.style.visibility='hidden'" alt="" />
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+              <span class="tag ${crMeta.cls}" style="font-size:11px; font-weight:700;">${esc(crMeta.label)}</span>
+              ${waveMeta ? `<span class="tag ${waveMeta.cls}" style="font-size:11px; font-weight:700;">${esc(waveMeta.label)}</span>` : ''}
+              <span class="tag ${formBadge.cls}" style="font-size:11px; font-weight:600;">${esc(formBadge.text)}</span>
+              <span class="tag tag-neutral" style="font-size:11px; font-weight:600;">${esc(it.store_type || '1 Sản phẩm')}</span>
+            </div>
+            <div class="drawer-title">${esc(it.title)}</div>
+            <div class="drawer-sub">${esc(it.author || '')} · ${esc(it.niche || '')}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
+              <button class="btn btn-xs" style="${isStarred ? 'background:var(--amber-bg); border-color:var(--amber-border); color:var(--amber-fg); font-weight:700;' : ''}" onclick="toggleStar(${it.id})">${isStarred ? '★ Đã Quan Tâm' : '☆ Gắn ★ Quan Tâm'}</button>
+              <button class="btn btn-xs btn-emerald" onclick="openTop1Autopilot(${it.id})">🚀 Lên Camp Top 1</button>
+              <a class="btn btn-xs" href="https://${esc(it.competitor_domain)}" target="_blank">Mở ${esc(dom)} ↗</a>
+              <button class="btn btn-xs btn-primary" id="btnAiDeep" onclick="runAiAnalyze(${it.id})">AI Phân Tích Sâu</button>
+              <button class="btn btn-xs" onclick="reverifyRow(${it.id})">Quét Giá &amp; GAds</button>
+              <button class="btn btn-xs btn-danger" onclick="deleteCandidate(${it.id})">Xoá kèo</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (activeDrawerTab === 'analysis') {
+        const strengthsHtml = (an.strengths || []).map(s => `<li>${esc(s)}</li>`).join('');
+        const weakHtml = (an.weaknesses_and_attack || []).map(w => `<li>${esc(w)}</li>`).join('');
+        const crSignals = extractCopyrightSignals(crMeta.detail + ' ' + (an.copyright_and_risk || ''), it.copyright_signals);
+        const crTierBoxCls = crMeta.tier === 'public_domain' ? 'tier-pd' : (crMeta.tier === 'copyrighted_modern' ? 'tier-danger' : 'tier-clean');
+
+        document.getElementById('drawerBody').innerHTML = `
+          ${heroHtml}
+
+          <div class="cr-verdict-card ${crTierBoxCls}">
+            <div class="panel-head" style="margin-bottom:0; gap:8px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h4 style="font-size:12.5px; font-weight:700;">🛡️ Hồ sơ Pháp lý &amp; Bản quyền (&lt;1931 / USCO / USPTO)</h4>
+                <span class="tag ${crMeta.cls}" style="font-weight:700;">${esc(crMeta.label)}</span>
+              </div>
+              <button class="btn btn-xs btn-primary" id="btnDrawerRecheckCr" onclick="recheckCandidateCopyright(${it.id})">🛡️ Check lại Bản Quyền Live</button>
+            </div>
+            <div style="font-size:12px; line-height:1.55; color:var(--ink); font-weight:500;">${esc(crMeta.detail)}</div>
+            ${an.copyright_and_risk && an.copyright_and_risk !== crMeta.detail ? `<div style="font-size:11.5px; line-height:1.5; color:var(--ink-secondary);">${esc(an.copyright_and_risk)}</div>` : ''}
+            ${crSignals.length ? `<div class="cr-signal-list">${crSignals.map(s => `<span class="tag tag-neutral mono" style="font-size:10.5px;">${esc(s)}</span>`).join('')}</div>` : ''}
+            <div class="cr-ext-links">
+              <a class="btn btn-xs" href="${crMeta.urls.uspto}" target="_blank" rel="noopener">USPTO Trademark ↗</a>
+              <a class="btn btn-xs" href="${crMeta.urls.usco}" target="_blank" rel="noopener">U.S. Copyright Office ↗</a>
+              <a class="btn btn-xs" href="${crMeta.urls.archive}" target="_blank" rel="noopener">Internet Archive (&lt;1931) ↗</a>
+            </div>
+          </div>
+
+          <div class="panel-box" style="background:var(--surface-subtle);">
+            <div class="panel-head" style="margin-bottom:6px;">
+              <h4>1. Bản chất Sản phẩm (Vật lý chủ lực vs PDF Số) &amp; Đối chiếu Adams Map</h4>
+            </div>
+            <div style="font-size:12.5px; line-height:1.55; color:var(--ink); font-weight:500;">${esc(an.product_teardown || it.physical_strength_note)}</div>
+            <div style="font-size:12px; line-height:1.5; color:var(--emerald-fg); margin-top:8px; padding-top:8px; border-top:1px dashed var(--border-strong); font-weight:600;">${esc(an.adams_fit_verdict || '')}</div>
+          </div>
+
+          <div class="analysis-grid-2">
+            <div class="panel-box" style="border-color:var(--emerald-border);">
+              <div class="panel-head" style="margin-bottom:6px;"><h4 style="color:var(--emerald-fg);">2. Điểm mạnh cốt lõi</h4></div>
+              <ul class="analysis-list">${strengthsHtml}</ul>
+            </div>
+            <div class="panel-box" style="border-color:var(--amber-border);">
+              <div class="panel-head" style="margin-bottom:6px;"><h4 style="color:var(--amber-fg);">3. Điểm yếu đối thủ &amp; Góc đánh thắng</h4></div>
+              <ul class="analysis-list">${weakHtml}</ul>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-head" style="margin-bottom:8px;"><h4>4. Bản đồ 5 Nền tảng Quảng cáo (Chạy ở đâu · Hở sườn ở đâu)</h4></div>
+            <div class="platform-grid">
+              <div class="platform-key">Google Search</div><div style="color:var(--ink-secondary);">${esc(plats.google_search || '—')}</div>
+              <div class="platform-key">Google Shopping</div><div style="color:var(--ink-secondary);">${esc(plats.google_shopping || '—')}</div>
+              <div class="platform-key">Meta (FB / IG)</div><div style="color:var(--ink-secondary);">${esc(plats.meta_fb_ig || '—')}</div>
+              <div class="platform-key">TikTok / Reels</div><div style="color:var(--ink-secondary);">${esc(plats.tiktok_reels || '—')}</div>
+              <div class="platform-key">YouTube / VSL</div><div style="color:var(--ink-secondary);">${esc(plats.youtube_vsl_affiliate || '—')}</div>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-head" style="margin-bottom:8px;"><h4>5. Chân dung Đối tượng Khán giả Mỹ (Target Audience Persona)</h4></div>
+            <div class="platform-grid">
+              <div class="platform-key">Nhân khẩu học</div><div style="color:var(--ink-secondary);">${esc(aud.demographics || '—')}</div>
+              <div class="platform-key">Lý do xuống tiền</div><div style="color:var(--ink-secondary);">${esc(aud.buying_triggers || '—')}</div>
+              <div class="platform-key">Hành vi Search</div><div style="color:var(--ink-secondary);">${esc(aud.search_intent_profile || '—')}</div>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-head" style="margin-bottom:6px;"><h4>6. Chiến lược Đóng gói Offer AOV $50+ &amp; Phễu Upsell</h4></div>
+            <div style="font-size:12px; line-height:1.55; color:var(--ink); white-space:pre-line; background:var(--surface-subtle); padding:10px; border-radius:6px; border:1px solid var(--border);">${esc(an.offer_and_upsell_plan || it.upsell_blueprint)}</div>
+          </div>
+        `;
+        return;
+      }
+
+      // TAB 2: KEYWORDS, REVENUE ESTIMATOR, NOTES & LOCAL STORE BUILDER
+      const kws = it.keywords || [];
+      const isGkpReal = it.volume_source === 'gkp_csv' || it.volume_source === 'gads_api';
+      const kwRows = kws.length
+        ? kws.map(k => `<tr><td style="font-weight:500;">${esc(k.keyword)}</td><td style="color:var(--ink-muted);">${esc(k.kw_type)}</td><td class="num" style="text-align:right; font-weight:600;">${Number(k.volume).toLocaleString()}</td><td class="num" style="text-align:right; color:var(--emerald-fg);">$${Number(k.cpc).toFixed(2)}</td></tr>`).join('')
+        : '<tr><td colspan="4" style="color:var(--ink-muted); text-align:center; padding:12px;">Chưa có dữ liệu từ khoá chi tiết</td></tr>';
+
+      const gadsLink = it.gads_ar_id
+        ? `<a class="tag tag-amber" href="https://adstransparency.google.com/advertiser/${it.gads_ar_id}?region=US" target="_blank">Hồ sơ Google Ads (${it.gads_ar_id}) ↗</a>`
+        : (isVerifiedEmptyGads(it)
+            ? `<a class="tag tag-emerald" href="https://adstransparency.google.com/?region=US&q=${encodeURIComponent(dom)}" target="_blank">Đã kiểm tra: Bỏ trống GAds ↗</a>`
+            : `<a class="tag tag-neutral" href="https://adstransparency.google.com/?region=US&q=${encodeURIComponent(dom)}" target="_blank">Mở Google Ads Transparency ↗</a>`);
+
+      const localSiteHtml = it.local_site_path ? `
+        <div style="background:var(--emerald-bg); border:1px solid var(--emerald-border); border-radius:8px; padding:12px;">
+          <div style="font-size:12px; font-weight:600; color:var(--emerald-fg);">Đã xuất Website bán hàng Local</div>
+          <div class="mono" style="font-size:11px; color:var(--ink-secondary); word-break:break-all; margin:6px 0;">${esc(it.local_site_path)}</div>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <a class="btn btn-xs btn-emerald" href="${it.local_preview_url}" target="_blank">Mở Xem Giao Diện ↗</a>
+            <button class="btn btn-xs" onclick="copyText('${esc(it.local_site_path).replace(/\\/g, '\\\\')}')">Copy đường dẫn</button>
+            <button class="btn btn-xs" onclick="buildStore(${it.id})">Dựng lại</button>
+          </div>
+        </div>
+      ` : `
+        <button class="btn btn-primary" style="width:100%;" onclick="buildStore(${it.id})">
+          Bấm 1 nút: Phân tích ${esc(dom)} &amp; Xuất Web Local (.html)
+        </button>
+      `;
+
+      document.getElementById('drawerBody').innerHTML = `
+        ${heroHtml}
+
+        <div class="mini-stats num">
+          <div class="mini-stat"><div class="mini-stat-label">Giá bán thật</div><div class="mini-stat-val">$${Number(it.sale_price||0).toFixed(2)}</div></div>
+          <div class="mini-stat"><div class="mini-stat-label">Cost ${tubeCost > 0 ? '(+ $10 Ống)' : 'ước tính'}</div><div class="mini-stat-val" style="color:${tubeCost > 0 ? 'var(--amber-fg)' : 'var(--emerald-fg)'};">${(cost + tubeCost) === 0 ? '$0' : '$' + (cost + tubeCost).toFixed(1)}</div></div>
+          <div class="mini-stat"><div class="mini-stat-label">Lãi gộp / đơn</div><div class="mini-stat-val">$${grossProfit.toFixed(1)}</div></div>
+          <div class="mini-stat"><div class="mini-stat-label">Hoà vốn ROAS</div><div class="mini-stat-val">${beRoas}</div></div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-head">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <h4>Từ khoá Chính &amp; Phụ</h4>
+              ${isGkpReal ? '<span class="tag tag-gkp-real">● GKP THẬT (384-322-8893)</span>' : '<span class="tag tag-neutral" style="font-size:10.5px;">Ước tính tham chiếu</span>'}
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-xs" onclick="runGadsApiFetch(${it.id})">Kéo từ Google Ads API</button>
+              <button class="btn btn-xs" onclick="copyCandidateKeywords(${it.id})">Copy từ khoá</button>
+            </div>
+          </div>
+          <table class="kw-mini">
+            <thead><tr><th>Từ khoá</th><th>Loại</th><th style="text-align:right;">Vol/th</th><th style="text-align:right;">CPC</th></tr></thead>
+            <tbody>${kwRows}</tbody>
+          </table>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-head" style="margin-bottom:6px;">
+            <h4>Ước tính Doanh thu Store Minh bạch (Similarweb Free × CVR Ngách)</h4>
+            <span class="mono" style="font-size:11.5px; color:var(--emerald-fg); font-weight:700;">${esc(it.est_monthly_revenue || '—')}</span>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="number" id="inpSimVisits" class="field-input" placeholder="Nhập Monthly Visits từ Similarweb Free (VD: 85000)" value="${it.similarweb_monthly_visits || ''}" />
+            <button class="btn btn-xs btn-primary" style="height:34px; flex-shrink:0;" onclick="runEstimateRevenue(${it.id})">Tính Doanh Thu</button>
+          </div>
+        </div>
+
+        <div class="panel-box" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="panel-head" style="margin-bottom:0;">
+            <h4>Hồ sơ Quảng cáo &amp; Ghi chú thẩm định</h4>
+            ${gadsLink}
+          </div>
+          <div>
+            <label class="field-label">Ghi chú FB Ad Library (Tự điền số Ads thực tế sau khi kiểm tra)</label>
+            <input type="text" id="editFbNote" class="field-input" value="${esc(it.fb_ads_status || '')}" />
+          </div>
+          <div>
+            <label class="field-label">Ghi chú chiến lược &amp; Phễu Upsell</label>
+            <textarea id="editBlueprint" rows="3" class="field-textarea">${esc(it.upsell_blueprint || '')}</textarea>
+          </div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button class="btn btn-xs btn-primary" onclick="saveDrawerNote(${it.id})">Lưu ghi chú</button>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-head"><h4>Trạm dựng Website Local 1-Click</h4></div>
+          ${localSiteHtml}
+        </div>
+      `;
+    }
+
+    /* ---- API Actions ---- */
+    async function runAiAnalyze(cid) {
+      const btn = document.getElementById('btnAiDeep');
+      if (btn) { btn.disabled = true; btn.textContent = 'AI đang mổ xẻ 8 lớp...'; }
+      toast('Đang cào HTML đối thủ & chạy Bộ não AI phân tích 8 lớp...');
+      try {
+        const res = await fetch('/api/ai-analyze', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ candidate_id: cid })
+        });
+        const d = await res.json();
+        if (d.error) { toast('Lỗi: ' + d.error); return; }
+        if (d.items) {
+          allItems = d.items;
+          updateSidebarCounts();
+          render();
+          const updated = allItems.find(x => x.id === cid);
+          if (updated) renderDrawer(updated);
+          toast(d.used_ai_api ? `Đã cập nhật Phân tích 8 lớp từ ${d.provider.toUpperCase()}!` : 'Đã làm mới Hồ sơ Phân tích Chiến lược 8 lớp!');
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'AI Phân Tích Sâu'; }
+      }
+    }
+
+    async function runAiDiscover() {
+      const btn = document.getElementById('btnAiDiscover');
+      const focus_prompt = document.getElementById('aiFocusPrompt').value.trim();
+      btn.disabled = true;
+      btn.textContent = 'AI đang săn & kiểm chứng live...';
+      try {
+        const res = await fetch('/api/ai-discover', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ focus_prompt })
+        });
+        const d = await res.json();
+        closeModal('aiDiscoverModal');
+        if (d.error) { toast('Lỗi: ' + d.error); return; }
+        if (d.items) {
+          allItems = d.items;
+          updateSidebarCounts();
+          render();
+          toast(`Đã săn & phân tích 8 lớp thêm ${d.added} sản phẩm mới theo chuẩn Adams Map!`);
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Bắt đầu Săn & Phân Tích 8 Lớp';
+      }
+    }
+
+    async function runSyncGkpInbox() {
+      toast('Đang quét thư mục data/gkp_inbox/...');
+      const res = await fetch('/api/sync-gkp-inbox', { method: 'POST' });
+      const d = await res.json();
+      closeModal('gkpModal');
+      if (d.items) {
+        allItems = d.items;
+        updateSidebarCounts();
+        render();
+        toast(`Quét ${d.files_scanned} file trong gkp_inbox: Lọc ${d.parsed_ge_1000} từ khoá ≥1k · Khớp ${d.matched} từ khoá!`);
+      }
+    }
+
+    async function runGadsApiFetch(cid) {
+      toast('Đang kết nối Google Ads API (KeywordPlanIdeaService)...');
+      const res = await fetch('/api/gads-api-fetch', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ candidate_id: cid || 0 })
+      });
+      const d = await res.json();
+      if (d.error) {
+        toast(d.error);
+        openModal('apiModal');
+        return;
+      }
+      if (d.items) {
+        allItems = d.items;
+        updateSidebarCounts();
+        render();
+        if (selectedId) {
+          const u = allItems.find(x => x.id === selectedId);
+          if (u) renderDrawer(u);
+        }
+        toast(`Google Ads API: Lấy ${d.fetched_ge_1000} từ khoá ≥1k · Cập nhật ${d.matched} từ khoá thật!`);
+      }
+    }
+
+    async function runEstimateRevenue(cid) {
+      const visits = parseInt(document.getElementById('inpSimVisits').value || '0', 10);
+      if (!visits || visits <= 0) {
+        toast('Anh iu nhập số Monthly Visits từ Similarweb Free trước nhé');
+        return;
+      }
+      const res = await fetch('/api/estimate-revenue', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ candidate_id: cid, monthly_visits: visits })
+      });
+      const d = await res.json();
+      if (d.items) {
+        allItems = d.items;
+        updateSidebarCounts();
+        render();
+        const u = allItems.find(x => x.id === cid);
+        if (u) renderDrawer(u);
+        toast('Đã cập nhật Doanh thu ước tính: ' + d.estimate.formatted);
+      }
+    }
+
+    async function runLiveHunt() {
+      const btn = document.getElementById('btnRunHunt');
+      const min_price = parseFloat(document.getElementById('huntMinPrice').value || '35');
+      const only_one_product = document.getElementById('huntOnlyOne').checked;
+      const custom_domains = document.getElementById('huntDomains').value;
+      btn.disabled = true;
+      btn.textContent = 'Đang quét lọc 1 sản phẩm...';
+      try {
+        const res = await fetch('/api/live-hunt', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ min_price, only_one_product, custom_domains })
+        });
+        const d = await res.json();
+        closeModal('huntModal');
+        if (d.items) {
+          allItems = d.items;
+          updateSidebarCounts();
+          render();
+          toast(`Quét ${d.scanned} web: Loại ${d.rejected_multi || 0} web nhiều SP, loại ${d.rejected_cheap} giá rẻ · Thêm ${d.added} kèo mới!`);
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Bắt đầu quét 6 store tiếp theo';
+      }
+    }
+
+    async function runHarvest() {
+      const niche_key = document.getElementById('harvestNiche').value;
+      closeModal('harvestModal');
+      toast('Đang đào kho sách & biểu đồ Public Domain...');
+      const res = await fetch('/api/harvest', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ niche_key })
+      });
+      const d = await res.json();
+      if (d.items) {
+        allItems = d.items;
+        updateSidebarCounts();
+        render();
+        toast(`Đã đào thêm ${d.added} ấn phẩm Public Domain mới`);
+      }
+    }
+
+    async function uploadGkpFile(inp) {
+      if (!inp.files || !inp.files[0]) return;
+      toast('Đang xử lý file Keyword Planner...');
+      const buf = await inp.files[0].arrayBuffer();
+      const res = await fetch('/api/upload-gkp-csv', { method: 'POST', body: buf });
+      const d = await res.json();
+      inp.value = '';
+      closeModal('gkpModal');
+      if (d.items) {
+        allItems = d.items;
+        updateSidebarCounts();
+        render();
+        toast(`Đã lọc được ${d.parsed_ge_1000} từ khoá ≥ 1,000/tháng (khớp ${d.matched})`);
+      }
+    }
+
+    async function reverifyRow(cid) {
+      toast('Đang kết nối Live cập nhật Giá & Google Ads...');
+      const res = await fetch('/api/verify-row-live', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ candidate_id: cid })
+      });
+      const d = await res.json();
+      if (d.items) {
+        allItems = d.items;
+        updateSidebarCounts();
+        render();
+        const updated = allItems.find(x => x.id === cid);
+        if (updated) renderDrawer(updated);
+        toast('Đã cập nhật dữ liệu Live mới nhất');
+      }
+    }
+
+    async function saveDrawerNote(cid) {
+      const fb_ads_status = document.getElementById('editFbNote').value;
+      const upsell_blueprint = document.getElementById('editBlueprint').value;
+      const res = await fetch('/api/update-note', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ candidate_id: cid, fb_ads_status, upsell_blueprint })
+      });
+      const d = await res.json();
+      if (d.items) {
+        allItems = d.items;
+        updateSidebarCounts();
+        render();
+        toast('Đã lưu ghi chú vào cơ sở dữ liệu');
+      }
+    }
+
+    async function deleteCandidate(cid) {
+      if (!confirm('Xoá kèo này khỏi bảng theo dõi?')) return;
+      const res = await fetch('/api/candidates/' + cid, { method: 'DELETE' });
+      const d = await res.json();
+      if (d.items) {
+        allItems = d.items;
+        closeDrawer();
+        updateSidebarCounts();
+        render();
+        toast('Đã xoá sản phẩm khỏi danh sách');
+      }
+    }
+
+    async function buildStore(cid) {
+      toast('Đang phân tích đối thủ và xuất giao diện Local...');
+      const res = await fetch('/api/generate-store', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ candidate_id: cid })
+      });
+      const d = await res.json();
+      if (d.items) {
+        allItems = d.items;
+        updateSidebarCounts();
+        render();
+        const updated = allItems.find(x => x.id === cid);
+        if (updated && selectedId === cid) renderDrawer(updated);
+        toast('Đã xuất xong Web Local');
+        window.open(d.result.preview_url, '_blank');
+      }
+    }
+
+    async function runCloneUrl() {
+      const target_url = document.getElementById('cloneUrl').value.trim();
+      if (!target_url) return;
+      closeModal('cloneModal');
+      toast('Đang bóc tách ' + target_url + ' và dựng Web Local...');
+      const res = await fetch('/api/generate-store', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ candidate_id: 0, target_url })
+      });
+      const d = await res.json();
+      if (d.result) {
+        toast('Đã xuất Web tại: ' + d.result.local_file_path);
+        window.open(d.result.preview_url, '_blank');
+      }
+    }
+
+    async function saveApiKeys() {
+      const res = await fetch('/api/save-settings', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          ai_provider: document.getElementById('kAiProvider').value,
+          gemini_key: document.getElementById('kGemini').value,
+          anthropic_key: document.getElementById('kAnthropic').value,
+          openai_key: document.getElementById('kOpenai').value,
+          gads_developer_token: document.getElementById('kGadsDevToken').value,
+          gads_customer_id: document.getElementById('kGadsCustId').value,
+          gads_login_customer_id: document.getElementById('kGadsMccId').value,
+          gads_client_id: document.getElementById('kGadsClientId').value,
+          gads_client_secret: document.getElementById('kGadsClientSecret').value,
+          gads_refresh_token: document.getElementById('kGadsRefreshToken').value,
+        })
+      });
+      const d = await res.json();
+      serverSettings = d.settings || serverSettings;
+      closeModal('apiModal');
+      toast('Đã lưu cấu hình Bộ não AI & Google Ads API');
+    }
+
+    function copyCandidateKeywords(cid) {
+      const it = allItems.find(x => x.id === cid);
+      if (!it || !(it.keywords || []).length) return;
+      copyText(it.keywords.map(k => k.keyword).join('\n'));
+    }
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => toast('Đã copy vào bộ nhớ tạm'));
+    }
+
+    /* ---- P&L Modal Calculator (with USPS >30" Tube Surcharge) ---- */
+    function presetPnl(spend, aov, roas, cogs, fee, tubeSurcharge = false) {
+      document.getElementById('pSpend').value = spend;
+      document.getElementById('pAov').value = aov;
+      document.getElementById('pRoas').value = roas;
+      document.getElementById('pCogs').value = cogs;
+      const chk = document.getElementById('pTubeSurcharge');
+      if (chk) chk.checked = Boolean(tubeSurcharge);
+      calcPnl();
+    }
+    function calcPnl() {
+      const spend = +document.getElementById('pSpend').value;
+      const aov = +document.getElementById('pAov').value;
+      const roas = +document.getElementById('pRoas').value;
+      const cogs = +document.getElementById('pCogs').value / 100;
+      const fee = 0.065;
+      const hasTube = Boolean(document.getElementById('pTubeSurcharge')?.checked);
+      const tubePerOrder = hasTube ? 10 : 0;
+
+      document.getElementById('pSpendLbl').textContent = '$' + spend.toLocaleString();
+      document.getElementById('pAovLbl').textContent = '$' + aov;
+      document.getElementById('pRoasLbl').textContent = roas.toFixed(1) + 'x';
+      document.getElementById('pCogsLbl').textContent = Math.round(cogs * 100) + '%';
+
+      const rev = spend * roas;
+      const ord = Math.max(1, Math.round(rev / aov));
+      const cpa = spend / ord;
+      const tubeRatio = tubePerOrder / Math.max(1, aov);
+      const totalCostRatio = cogs + fee + tubeRatio;
+      const net = rev - spend - rev * totalCostRatio;
+      const margin = 1 - totalCostRatio;
+      const be = margin > 0.02 ? (1 / margin).toFixed(2) + 'x' : (margin <= 0 ? 'Lỗ đơn' : '—');
+
+      document.getElementById('pRev').textContent = '$' + Math.round(rev).toLocaleString();
+      document.getElementById('pOrd').textContent = `${ord} · $${cpa.toFixed(1)}`;
+      document.getElementById('pBe').textContent = be;
+      document.getElementById('pNet').textContent = (net >= 0 ? '$' : '-$') + Math.abs(Math.round(net)).toLocaleString();
+
+      const noteEl = document.getElementById('pBreakdownNote');
+      if (noteEl) {
+        const unitCostTotal = aov * (cogs + fee) + tubePerOrder;
+        noteEl.textContent = hasTube
+          ? `Đang cộng +$10/đơn phụ thu USPS ống >30" (${Math.round(tubeRatio * 100)}% AOV) · Tổng vốn + phí/đơn: $${unitCostTotal.toFixed(2)} · Biên gộp trước Ads: ${Math.round(margin * 100)}%`
+          : `Không bị phụ thu ống >30" · Tổng vốn + phí cổng/đơn: $${unitCostTotal.toFixed(2)} · Biên gộp trước Ads: ${Math.round(margin * 100)}%`;
+      }
+    }
+
+    /* ================================================================
+       GOOGLE ADS TOP-1 AUTOPILOT & MULTI-AGENT CENTER (4 TABS)
+       ================================================================ */
+    let top1State = null;
+    let activeTop1Tab = 1;
+    let top1TierFilter = 'all';
+    let top1KwSearch = '';
+
+    function populateTop1CandidateDropdown(selectedCid) {
+      const sel = document.getElementById('top1CandidateSelect');
+      if (!sel) return;
+      const baseOpt = `<option value="0">⭐ adamshistory.us · TK 384-322-8893 (GKP 5 Nước Thật)</option>`;
+      const otherOpts = (allItems || []).map(it => {
+        const dom = cleanDom(it.competitor_domain);
+        const isSel = Number(selectedCid) === Number(it.id) ? 'selected' : '';
+        return `<option value="${it.id}" ${isSel}>#${it.id} · ${esc(it.title.slice(0, 42))} (${esc(dom)})</option>`;
+      }).join('');
+      sel.innerHTML = baseOpt + otherOpts;
+      sel.value = String(selectedCid || 0);
+    }
+
+    async function openTop1Autopilot(candidateId = 0) {
+      populateTop1CandidateDropdown(candidateId || 0);
+      openModal('top1AutopilotModal');
+      await reloadTop1Autopilot();
+    }
+
+    async function reloadTop1Autopilot() {
+      const cid = document.getElementById('top1CandidateSelect').value || '0';
+      const currency = document.getElementById('top1CurrencySelect').value || 'SGD';
+      document.getElementById('top1TabContent').innerHTML = `<div class="empty-state">🤖 Đội hình 6 Agent (1 Supervisor + 5 Child Agents) đang phân tích &amp; kiểm chứng dữ liệu...</div>`;
+      const res = await fetch(`/api/top1-autopilot?candidate_id=${encodeURIComponent(cid)}&currency=${encodeURIComponent(currency)}`);
+      const d = await res.json();
+      if (!d.ok) {
+        toast('Lỗi tải Google Ads Autopilot: ' + (d.error || 'Unknown'));
+        return;
+      }
+      top1State = d;
+      renderTop1AgentStrip();
+      renderTop1TabContent();
+    }
+
+    async function runTop1MultiAgent() {
+      const btn = document.getElementById('btnRunMultiAgent');
+      const cid = document.getElementById('top1CandidateSelect').value || '0';
+      const currency = document.getElementById('top1CurrencySelect').value || 'SGD';
+      btn.disabled = true;
+      btn.textContent = '🤖 6 Agent đang làm việc...';
+      try {
+        const res = await fetch('/api/top1-run-multi-agent', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ candidate_id: cid, currency })
+        });
+        const d = await res.json();
+        if (d.ok) {
+          top1State = d;
+          renderTop1AgentStrip();
+          renderTop1TabContent();
+          toast('Đã chạy xong đội hình 6 Agent (0 xung đột Negative, 100% RSA chuẩn) & đồng bộ 5 file sang D:\\7. Nghiên cứu + chạy GG Drop\\!');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🤖 Chạy 6 Agent & Đồng Bộ File';
+      }
+    }
+
+    function switchTop1Tab(tabIdx) {
+      activeTop1Tab = tabIdx;
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('t1TabBtn' + i).classList.toggle('active', i === tabIdx);
+      }
+      renderTop1TabContent();
+    }
+
+    function renderTop1AgentStrip() {
+      const strip = document.getElementById('top1AgentStrip');
+      if (!strip || !top1State || !top1State.plan) return;
+      const trace = top1State.plan.agent_workflow_trace || [];
+      strip.innerHTML = trace.map((ag, idx) => {
+        const isParent = idx === 0;
+        const badgeCls = ag.status === 'PASSED' ? 'tag-emerald' : 'tag-amber';
+        return `
+          <div style="border:1px solid ${isParent ? 'var(--emerald-solid)' : 'var(--border)'}; background:${isParent ? 'var(--emerald-bg)' : 'var(--surface-subtle)'}; border-radius:8px; padding:8px 10px; min-width:0;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:4px;">
+              <span style="font-size:11px; font-weight:700; color:${isParent ? 'var(--emerald-fg)' : 'var(--ink)'}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${esc(ag.role)}">${isParent ? '👑 ' : '🤖 '}${esc(ag.role.replace(/\s*\(.*?\)/g, ''))}</span>
+              <span class="tag ${badgeCls}" style="padding:0 5px; font-size:10px; font-weight:700;">${esc(ag.status)} · ${ag.iterations}v</span>
+            </div>
+            <div style="font-size:10.5px; color:var(--ink-secondary); margin-top:4px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;" title="${esc(ag.summary)}">${esc(ag.summary)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTop1TabContent() {
+      const box = document.getElementById('top1TabContent');
+      if (!box || !top1State) return;
+      const plan = top1State.plan || {};
+      const audit = plan.audit || {};
+      const bench = plan.benchmark_8_images || [];
+      const kwMatrix = plan.keyword_matrix || {};
+      const negAudit = plan.negative_audit || {};
+      const bp = top1State.blueprint || {};
+      const curr = top1State.currency || 'SGD';
+
+      if (activeTop1Tab === 1) {
+        const errHtml = (audit.five_fatal_errors || []).map(err => `
+          <div class="panel-box" style="border-left:4px solid var(--danger-fg); background:var(--surface);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+              <div style="font-weight:700; font-size:13px; color:var(--danger-fg);">🚨 Lỗi #${err.id}: ${esc(err.title)}</div>
+              <span class="tag tag-amber" style="font-size:10.5px; font-weight:700;">${esc(err.code)}</span>
+            </div>
+            <div style="font-size:12px; color:var(--ink-secondary); margin-bottom:4px;"><b>Triệu chứng trên TK 384-322-8893:</b> ${esc(err.symptom)}</div>
+            <div style="font-size:12px; color:var(--ink-secondary); margin-bottom:4px;"><b>Nguyên nhân gốc:</b> ${esc(err.root_cause)}</div>
+            <div style="font-size:12px; color:var(--emerald-fg); font-weight:600; background:var(--emerald-bg); padding:6px 9px; border-radius:6px; margin-top:6px;">✅ Cách xử lý triệt để: ${esc(err.fix_action)}</div>
+          </div>
+        `).join('');
+
+        const benchRows = bench.map(b => {
+          const isOurs = b.source_domain === 'adamshistory.us';
+          return `
+            <tr style="${isOurs ? 'background:var(--emerald-bg); font-weight:600;' : ''}">
+              <td style="font-weight:700; white-space:nowrap;">${isOurs ? '⭐ Ảnh 9 (Shop Anh Dũng)' : 'Ảnh ' + b.image_id}</td>
+              <td><div style="font-weight:600;">${esc(b.title)}</div><div style="font-size:11px; color:var(--ink-muted); margin-top:2px;">${esc(b.secret_mechanism)}</div></td>
+              <td class="num" style="text-align:right;">${Number(b.impressions||0).toLocaleString()}</td>
+              <td class="num" style="text-align:right;">${Number(b.clicks||0).toLocaleString()}</td>
+              <td class="num" style="text-align:right; font-weight:700; color:${b.avg_cpc_usd <= 1.0 ? 'var(--emerald-fg)' : 'var(--ink)'};">$${Number(b.avg_cpc_usd||0).toFixed(2)}</td>
+              <td class="num" style="text-align:right;">$${Number(b.cost_usd||0).toFixed(2)}</td>
+              <td class="num" style="text-align:right; font-weight:700; color:var(--emerald-fg);">${Number(b.conversions||0).toFixed(0)} đơn (${Number(b.cvr_pct||0).toFixed(2)}%)</td>
+              <td class="num" style="text-align:right; font-weight:700;">$${Number(b.cpa_usd||0).toFixed(2)}</td>
+              <td class="num" style="text-align:right; font-weight:700; color:var(--blue-fg);">$${Number(b.shopify_sales_usd||0).toLocaleString()} (${b.shopify_orders} đơn · AOV $${Number(b.aov_usd||0).toFixed(2)})</td>
+            </tr>
+          `;
+        }).join('');
+
+        box.innerHTML = `
+          <div class="mini-stats num">
+            <div class="mini-stat" style="border-color:var(--danger-border); background:var(--danger-bg);">
+              <div class="mini-stat-label" style="color:var(--danger-fg);">CPC Hiện Tại (TK 384-322-8893)</div>
+              <div class="mini-stat-val" style="color:var(--danger-fg);">SGD ${audit.avg_cpc_sgd} (~$${audit.avg_cpc_usd} USD)</div>
+            </div>
+            <div class="mini-stat" style="border-color:var(--emerald-border); background:var(--emerald-bg);">
+              <div class="mini-stat-label" style="color:var(--emerald-fg);">CPC Đích (Sau Khi Nối Pixel &amp; GKP)</div>
+              <div class="mini-stat-val" style="color:var(--emerald-fg);">SGD 1.05–1.20 ($0.79–$0.89)</div>
+            </div>
+            <div class="mini-stat" style="border-color:var(--blue-border); background:var(--blue-bg);">
+              <div class="mini-stat-label" style="color:var(--blue-fg);">Đơn Hàng Thật Shopify (7 Ngày / Hôm Nay)</div>
+              <div class="mini-stat-val" style="color:var(--blue-fg);">${audit.shopify_actual_orders_7d} đơn (102 món) · Hôm nay ${audit.shopify_actual_orders_today} đơn</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">AOV Thật Trên adamshistory.us vs Đối Thủ</div>
+              <div class="mini-stat-val">$${Number(audit.shopify_actual_aov_usd||58.5).toFixed(2)} vs $59.28</div>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-head">
+              <h4>1. Giải Mã 8 Bức Ảnh "Bí Mật Nhà Nghề" Của Đối Thủ <code>adamsmapofhistory.com</code> &amp; Ảnh 9 Của Anh Dũng Iu (<code>adamshistory.us</code>)</h4>
+              <span class="tag tag-emerald">ROAS Đỉnh 11.12x · Scale $99 → $926/ngày thu $10,300/ngày trong 5 ngày</span>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="kw-mini">
+                <thead>
+                  <tr>
+                    <th>Ảnh</th>
+                    <th>Nội dung &amp; Bí mật thuật toán đằng sau</th>
+                    <th style="text-align:right;">Impr</th>
+                    <th style="text-align:right;">Clicks</th>
+                    <th style="text-align:right;">CPC (USD)</th>
+                    <th style="text-align:right;">Chi phí</th>
+                    <th style="text-align:right;">Đơn Ads (CVR)</th>
+                    <th style="text-align:right;">CPA</th>
+                    <th style="text-align:right;">Doanh thu Shopify</th>
+                  </tr>
+                </thead>
+                <tbody>${benchRows}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:14px;">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <h4 style="font-size:13px; font-weight:700;">2. Bắt Bệnh 5 Lỗi Chết Người Trên Tài Khoản <code>384-322-8893</code> &amp; Phác Đồ Cứu Camp</h4>
+              ${errHtml}
+            </div>
+
+            <div class="panel-box" style="display:flex; flex-direction:column; gap:10px; border-color:var(--emerald-border); background:var(--surface-subtle);">
+              <div class="panel-head" style="margin-bottom:0;">
+                <h4 style="color:var(--emerald-fg);">3. Mã Sửa Thẻ Purchase Shopify Custom Pixel (60 Giây)</h4>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn btn-xs btn-emerald" onclick="copyText(top1State.shopify_pixel_js)">Copy Mã Pixel</button>
+                  <button class="btn btn-xs" onclick="downloadTop1Pixel()">Tải File .js</button>
+                </div>
+              </div>
+              <div style="font-size:12px; color:var(--ink-secondary); line-height:1.5;">
+                <b>Vì sao Shopify có 46 đơn Paid mà Google Ads báo <code>Awaiting conversions (0.00)</code>?</b><br/>
+                Trang <code>/thank_you</code> của Shopify mới chạy trong Sandbox <b>Checkout Extensibility</b> (chặn code trong <code>theme.liquid</code>) + web đang gắn nhãn cũ <code>OejJCLz_178dEMvuuf1E</code> lệch với nhãn mới <code>k_xHCL31t70cELv5kY9D</code>.<br/>
+                👉 <b>Cách sửa:</b> Vào <b>Shopify Admin → Settings → Customer events → Add custom pixel</b>, đặt tên <code>Google Ads Purchase Pixel</code>, dán đoạn mã dưới đây rồi bấm <b>Save → Connect</b>:
+              </div>
+              <textarea class="field-textarea mono" rows="18" readonly style="font-size:11.5px; background:var(--surface);">${esc(top1State.shopify_pixel_js || '')}</textarea>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (activeTop1Tab === 2) {
+        const geo = kwMatrix.geo_volume_summary || {};
+        const kws = (kwMatrix.keywords || []).filter(k => {
+          if (top1TierFilter !== 'all' && k.tier !== top1TierFilter) return false;
+          if (top1KwSearch && !k.keyword.toLowerCase().includes(top1KwSearch.toLowerCase())) return false;
+          return true;
+        });
+
+        const kwRowsHtml = kws.map(k => {
+          const tierBadge = k.tier === 'tier1_core'
+            ? `<span class="tag tag-emerald">Tier 1 Core</span>`
+            : (k.tier === 'tier1_synchronological' ? `<span class="tag tag-blue">Tier 1 Sync 1871</span>` : `<span class="tag tag-amber">Tier 2 Bible Niche</span>`);
+          const isBlocked = /BLOCKED/i.test(k.account_status || '');
+          return `
+            <tr>
+              <td style="font-weight:700;">${esc(k.keyword)}</td>
+              <td>${tierBadge}</td>
+              <td><span class="mono" style="font-size:11px;">${esc((k.match_types||[]).join(' + '))}</span></td>
+              <td class="num" style="text-align:right; font-weight:700;">${Number(k.us_volume||0).toLocaleString()}</td>
+              <td class="num" style="text-align:right; color:var(--emerald-fg); font-weight:600;">${Number(k.ca_volume||0).toLocaleString()}</td>
+              <td class="num" style="text-align:right; color:var(--blue-fg); font-weight:600;">${Number(k.uk_volume||0).toLocaleString()}</td>
+              <td class="num" style="text-align:right; color:var(--amber-fg); font-weight:600;">${Number(k.au_volume||0).toLocaleString()}</td>
+              <td class="num" style="text-align:right; font-weight:700; font-size:13px;">${Number(k.total_tier1_volume||0).toLocaleString()}</td>
+              <td class="num" style="text-align:right; color:var(--emerald-fg); font-weight:600;">${esc(k.growth_yoy || k.growth_3m)}</td>
+              <td class="num" style="text-align:right;">SGD ${Number(k.top_bid_low_sgd).toFixed(2)}–${Number(k.top_bid_high_sgd).toFixed(2)}<br/><span style="font-size:10.5px; color:var(--ink-muted);">($${Number(k.top_bid_low_usd).toFixed(2)}–$${Number(k.top_bid_high_usd).toFixed(2)})</span></td>
+              <td class="num" style="text-align:right; font-weight:700; color:var(--emerald-fg);">SGD ${Number(k.recommended_max_cpc_sgd).toFixed(2)}<br/><span style="font-size:10.5px;">($${Number(k.recommended_max_cpc_usd).toFixed(2)})</span></td>
+              <td class="num" style="text-align:right;"><span class="tag tag-emerald" style="font-weight:700;">${k.buyer_intent_score}/100</span></td>
+              <td style="font-size:11px; color:${isBlocked ? 'var(--danger-fg)' : 'var(--ink-secondary)'}; font-weight:${isBlocked ? '700' : '500'};">${esc(k.account_status)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const removedNegs = (negAudit.removed_suicidal_negatives || []).map(n => `<span class="tag" style="background:var(--danger-bg); color:var(--danger-fg); border-color:var(--danger-border); font-weight:700;">❌ ${esc(n)}</span>`).join(' ');
+        const safeNegs = (negAudit.approved_safe_negatives || []).map(n => `<span class="tag tag-neutral mono" style="font-size:11px;">${esc(n)}</span>`).join(' ');
+
+        box.innerHTML = `
+          <div class="mini-stats num">
+            <div class="mini-stat"><div class="mini-stat-label">🇺🇸 Mỹ (US) Volume / tháng</div><div class="mini-stat-val">${Number(geo.US||0).toLocaleString()}</div></div>
+            <div class="mini-stat"><div class="mini-stat-label">🇨🇦 Canada + 🇬🇧 Anh (CPC rẻ -45%)</div><div class="mini-stat-val" style="color:var(--emerald-fg);">${Number((geo.CA||0)+(geo.UK||0)).toLocaleString()} (CA ${Number(geo.CA||0).toLocaleString()} · UK ${Number(geo.UK||0).toLocaleString()})</div></div>
+            <div class="mini-stat"><div class="mini-stat-label">🇦🇺 Úc (AU) + 🇳🇿 NZ Volume</div><div class="mini-stat-val" style="color:var(--blue-fg);">${Number((geo.AU||0)+(geo.NZ||0)).toLocaleString()}</div></div>
+            <div class="mini-stat" style="border-color:var(--emerald-border); background:var(--emerald-bg);">
+              <div class="mini-stat-label" style="color:var(--emerald-fg);">🌎 Tổng 5 Nước Tier-1 (${kwMatrix.keyword_count || 0} Từ Khóa)</div>
+              <div class="mini-stat-val" style="color:var(--emerald-fg);">${Number(geo.TIER1_TOTAL||0).toLocaleString()} lượt/tháng</div>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-head" style="flex-wrap:wrap; gap:10px;">
+              <h4>1. Ma Trận Từ Khóa Google Keyword Planner Thật 5 Quốc Gia Tier-1 (<code>${esc(kwMatrix.domain || 'adamshistory.us')}</code>)</h4>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <select class="select-clean" onchange="top1TierFilter=this.value; renderTop1TabContent()">
+                  <option value="all" ${top1TierFilter==='all'?'selected':''}>Tất cả tầng (${(kwMatrix.keywords||[]).length} từ khóa)</option>
+                  <option value="tier1_core" ${top1TierFilter==='tier1_core'?'selected':''}>Tier 1: Core TimeChart &amp; Map</option>
+                  <option value="tier1_synchronological" ${top1TierFilter==='tier1_synchronological'?'selected':''}>Tier 1: Synchronological 1871</option>
+                  <option value="tier2_bible_niche" ${top1TierFilter==='tier2_bible_niche'?'selected':''}>Tier 2: Bible &amp; World History Niche</option>
+                </select>
+                <input type="text" class="field-input" style="width:200px; height:32px;" placeholder="Lọc nhanh từ khóa..." value="${esc(top1KwSearch)}" oninput="top1KwSearch=this.value; renderTop1TabContent()" />
+                <button class="btn btn-xs btn-emerald" onclick="copyText((top1State.plan.keyword_matrix.keywords||[]).map(k=>k.keyword).join('\\n'))">Copy Toàn Bộ Từ Khóa</button>
+              </div>
+            </div>
+            <div style="overflow-x:auto; max-height:360px;">
+              <table class="kw-mini">
+                <thead>
+                  <tr>
+                    <th>Từ khóa (Keyword)</th>
+                    <th>Phân tầng</th>
+                    <th>Match Type</th>
+                    <th style="text-align:right;">🇺🇸 US</th>
+                    <th style="text-align:right;">🇨🇦 CA</th>
+                    <th style="text-align:right;">🇬🇧 UK</th>
+                    <th style="text-align:right;">🇦🇺 AU</th>
+                    <th style="text-align:right;">🌎 Tổng 5 Nước</th>
+                    <th style="text-align:right;">Tăng trưởng</th>
+                    <th style="text-align:right;">Giá thầu Top 1 GKP</th>
+                    <th style="text-align:right;">Max CPC Khuyên Đặt</th>
+                    <th style="text-align:right;">Điểm CVR</th>
+                    <th>Trạng thái trên TK 384-322-8893</th>
+                  </tr>
+                </thead>
+                <tbody>${kwRowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+            <div class="panel-box" style="border-color:var(--danger-border);">
+              <div class="panel-head">
+                <h4 style="color:var(--danger-fg);">2. Bộ Phát Hiện Xung Đột Từ Khóa Phủ Định (Agent 2 — Đã Bóc Tách ${negAudit.initial_conflict_count || 10} Từ Tự Sát)</h4>
+                <span class="tag tag-emerald">Sau khi lọc: ${negAudit.final_conflict_count || 0} Xung Đột</span>
+              </div>
+              <p style="font-size:12px; color:var(--ink-secondary); margin-bottom:8px;">Các từ phủ định Phrase Match dưới đây đang chặn trực tiếp từ khóa chính trên TK <code>384-322-8893</code> và đã được Agent 2 tự động loại bỏ khỏi bộ Negative:</p>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">${removedNegs}</div>
+              <div style="border-top:1px solid var(--border); padding-top:10px;">
+                <label class="field-label">Kiểm tra nhanh bất kỳ từ khóa phủ định nào trước khi thêm vào tài khoản:</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="text" id="inpTestNegatives" class="field-input" placeholder='VD: "map of history", "free", "pdf", [bible]' value='"map of history", "free", "pdf", "synchronological"' />
+                  <button class="btn btn-xs btn-primary" style="height:34px; flex-shrink:0;" onclick="testNegativeConflictLive()">Kiểm Tra Xung Đột</button>
+                </div>
+                <div id="liveNegCheckResult" style="margin-top:8px; font-size:12px;"></div>
+              </div>
+            </div>
+
+            <div class="panel-box" style="border-color:var(--emerald-border);">
+              <div class="panel-head">
+                <h4 style="color:var(--emerald-fg);">3. Lá Chắn Từ Khóa Phủ Định Sạch 100% (Safe Negative Shield — ${(negAudit.approved_safe_negatives||[]).length} Từ · 0 Xung Đột)</h4>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn btn-xs btn-emerald" onclick="copyText((top1State.plan.negative_audit.approved_safe_negatives||[]).join('\\n'))">Copy Bộ Negative Sạch</button>
+                </div>
+              </div>
+              <p style="font-size:12px; color:var(--ink-secondary); margin-bottom:8px;">Chặn triệt để khách tìm PDF miễn phí, tổng thống John Adams, phim Addams Family, giáo phái khác mà không bao giờ chạm vào từ khóa mua hàng:</p>
+              <div style="display:flex; flex-wrap:wrap; gap:5px; max-height:175px; overflow-y:auto; padding:4px;">${safeNegs}</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (activeTop1Tab === 3) {
+        const campsHtml = (bp.campaigns || []).map(c => {
+          const agsHtml = (c.ad_groups || []).map(ag => {
+            const rsa = ag.rsa || {};
+            const hList = (rsa.headlines || []).map((h, idx) => `
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; padding:4px 8px; border-radius:5px; background:var(--surface-subtle); border:1px solid var(--border); font-size:11.5px;">
+                <span><b>H${idx+1}${idx < 3 ? ' 📌(Pin 1)' : ''}:</b> ${esc(h)}</span>
+                <span class="mono tag ${h.length <= 30 ? 'tag-emerald' : 'tag-amber'}" style="padding:0 5px; font-size:10px;">${h.length}/30</span>
+              </div>
+            `).join('');
+            const dList = (rsa.descriptions || []).map((d, idx) => `
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:5px 8px; border-radius:5px; background:var(--surface-subtle); border:1px solid var(--border); font-size:11.5px;">
+                <span><b>D${idx+1}:</b> ${esc(d)}</span>
+                <span class="mono tag ${d.length <= 90 ? 'tag-emerald' : 'tag-amber'}" style="padding:0 5px; font-size:10px; flex-shrink:0;">${d.length}/90</span>
+              </div>
+            `).join('');
+            const kwPills = (ag.keywords || []).map(k => `<span class="tag ${k.match_type==='Exact'?'tag-emerald':'tag-blue'} mono" style="font-size:11px;">${esc(k.raw)}</span>`).join(' ');
+
+            return `
+              <div class="panel-box" style="margin-top:10px; background:var(--surface);">
+                <div class="panel-head">
+                  <div>
+                    <span style="font-weight:700; font-size:13px; color:var(--blue-fg);">🔹 Ad Group: ${esc(ag.ad_group_name)}</span>
+                    <span class="mono" style="font-size:11.5px; color:var(--ink-muted); margin-left:8px;">Max CPC: ${curr} ${Number(ag.max_cpc).toFixed(2)} · Path: /${esc(ag.path1)}/${esc(ag.path2)}</span>
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <button class="btn btn-xs" onclick="copyText(${JSON.stringify((ag.keywords||[]).map(k=>k.raw).join('\n')).replace(/"/g, '&quot;')})">Copy ${(ag.keywords||[]).length} Từ Khóa</button>
+                    <button class="btn btn-xs btn-emerald" onclick="copyText(${JSON.stringify((rsa.headlines||[]).join('\n') + '\n\n' + (rsa.descriptions||[]).join('\n')).replace(/"/g, '&quot;')})">Copy 15 Headlines + 4 Desc</button>
+                  </div>
+                </div>
+                <div style="margin-bottom:10px;">
+                  <div style="font-size:11.5px; font-weight:600; color:var(--ink-secondary); margin-bottom:5px;">Danh sách ${(ag.keywords||[]).length} Từ khóa ([Exact] &amp; "Phrase"):</div>
+                  <div style="display:flex; flex-wrap:wrap; gap:5px;">${kwPills}</div>
+                </div>
+                <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:12px;">
+                  <div>
+                    <div style="font-size:11.5px; font-weight:600; color:var(--ink-secondary); margin-bottom:5px;">15 RSA Headlines (Tất cả ≤ 30 ký tự · Ghim Pin vị trí 1 cho H1–H3):</div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">${hList}</div>
+                  </div>
+                  <div>
+                    <div style="font-size:11.5px; font-weight:600; color:var(--ink-secondary); margin-bottom:5px;">4 RSA Descriptions (Tất cả ≤ 90 ký tự · Chuẩn 23Ft Full Timeline / 11.5Ft Double-Sided):</div>
+                    <div style="display:flex; flex-direction:column; gap:6px;">${dList}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="panel-box" style="border-color:var(--emerald-border); background:var(--surface-subtle);">
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                <div>
+                  <span class="tag tag-emerald" style="font-weight:700;">${c.budget_share_pct}% Ngân sách</span>
+                  <span style="font-weight:700; font-size:14px; margin-left:6px;">${esc(c.campaign_name)}</span>
+                </div>
+                <div class="mono" style="font-size:12px; font-weight:600;">
+                  Ngân sách: <b>${curr} ${Number(c.daily_budget).toFixed(2)}/ngày</b> · Giá thầu: <b>${esc(c.bid_strategy_type)} (Trần ${curr} ${Number(c.max_cpc_limit).toFixed(2)})</b> · Locations: <b>${esc((c.locations||[]).join(', '))}</b>
+                </div>
+              </div>
+              ${agsHtml}
+            </div>
+          `;
+        }).join('');
+
+        box.innerHTML = `
+          <div class="panel-box" style="background:var(--emerald-bg); border-color:var(--emerald-border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+            <div>
+              <div style="font-weight:700; font-size:13.5px; color:var(--emerald-fg);">✅ Cấu Trúc Chiến Dịch Hagakure Chuẩn Công Thức Thắng Của Đối Thủ (Đã Kiểm Chứng 100% Ký Tự RSA &amp; 0 Xung Đột)</div>
+              <div style="font-size:12px; color:var(--ink-secondary); margin-top:2px;">Final URL: <code>${esc(bp.final_url)}</code> · Tiền tệ xuất file: <b>${curr}</b> · Đã đồng bộ sẵn file vào <code>D:\\7. Nghiên cứu + chạy GG Drop\\</code></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-emerald" onclick="downloadTop1Csv()">📥 Tải CSV Google Ads Editor (Import 1-Click)</button>
+              <button class="btn btn-primary" onclick="downloadTop1Gmc()">🛍️ Tải Feed Google Shopping GMC (.tsv)</button>
+            </div>
+          </div>
+          ${campsHtml}
+        `;
+        return;
+      }
+
+      if (activeTop1Tab === 4) {
+        const stagesHtml = (plan.scaling_roadmap || []).map(st => `
+          <div class="panel-box" style="border-left:4px solid var(--emerald-solid);">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+              <div style="font-weight:700; font-size:13.5px; color:var(--ink);">Giai đoạn ${st.stage}: ${esc(st.day_label)}</div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="tag tag-emerald mono" style="font-weight:700;">Ngân sách: ${esc(st.budget_display)}</span>
+                <span class="tag tag-blue mono" style="font-weight:700;">Kỳ vọng: ${esc(st.expected_orders_per_day)} · ROAS ${esc(st.expected_roas)}</span>
+              </div>
+            </div>
+            <div style="font-size:12px; color:var(--ink-secondary); margin-bottom:6px;">
+              <b>Chiến lược giá thầu:</b> ${esc(st.bidding_strategy)} · <b>CPC mục tiêu:</b> $${esc(st.expected_cpc_usd)} USD · <b>CPA mục tiêu:</b> $${esc(st.expected_cpa_usd)} USD
+            </div>
+            <ul class="analysis-list">
+              ${(st.key_actions || []).map(a => `<li>${esc(a)}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+
+        box.innerHTML = `
+          <div style="display:grid; grid-template-columns:1.15fr 1fr; gap:14px;">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <h4 style="font-size:13.5px; font-weight:700;">1. Lộ Trình 5 Giai Đoạn Vít Ngân Sách Từ $100 → $1,000/Ngày (Theo Đúng Mẫu 5 Ngày Thu $10.3K/Ngày Của Đối Thủ)</h4>
+              ${stagesHtml}
+            </div>
+
+            <div class="panel-box" style="display:flex; flex-direction:column; gap:10px; border-color:var(--blue-border); background:var(--surface-subtle);">
+              <div class="panel-head" style="margin-bottom:0;">
+                <h4 style="color:var(--blue-fg);">2. Google Ads Script Canh Ngôi Top 1 &amp; Lọc Rác 24/7 (<code>Top1_Guardian_AutoShield.js</code>)</h4>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn btn-xs btn-emerald" onclick="copyText(top1State.guardian_script_js)">Copy Script 24/7</button>
+                  <button class="btn btn-xs" onclick="downloadTop1Script()">Tải File .js</button>
+                </div>
+              </div>
+              <div style="font-size:12px; color:var(--ink-secondary); line-height:1.5;">
+                Cài trực tiếp vào <b>Google Ads (384-322-8893) → Tools → Bulk Actions → Scripts → New Script</b> và đặt lịch chạy <b>Hourly (Mỗi giờ)</b>:<br/>
+                • Tự động nhích CPC <code>+10%</code> nếu <code>Abs. Top IS &lt; 72%</code> (khóa trần an toàn <code>SGD 1.80</code>) và giảm <code>-8%</code> nếu <code>&gt; 88%</code>.<br/>
+                • Tự động quét Search Terms 30 ngày và thêm <code>[Exact Negative]</code> cho mọi truy vấn chứa từ rác (<code>free</code>, <code>pdf</code>, <code>john adams</code>, <code>mormon</code>, <code>reddit</code>...).<br/>
+                • Cảnh báo ngay nếu sau 80 clicks mà thẻ <code>Purchase</code> vẫn báo <code>0.00</code>.
+              </div>
+              <textarea class="field-textarea mono" rows="24" readonly style="font-size:11.5px; background:var(--surface);">${esc(top1State.guardian_script_js || '')}</textarea>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    async function testNegativeConflictLive() {
+      const raw = document.getElementById('inpTestNegatives').value || '';
+      const posKws = (top1State?.plan?.keyword_matrix?.keywords || []).map(k => k.keyword);
+      const res = await fetch('/api/top1-check-negatives', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ positive_keywords: posKws, negative_keywords: raw })
+      });
+      const d = await res.json();
+      const out = document.getElementById('liveNegCheckResult');
+      if (!d.ok || !out) return;
+      const au = d.audit;
+      if (au.has_conflicts) {
+        out.innerHTML = `<div style="background:var(--danger-bg); border:1px solid var(--danger-border); color:var(--danger-fg); padding:8px 10px; border-radius:6px; font-weight:600;">` +
+          `🚨 Phát hiện ${au.conflict_count} từ phủ định CHẶN CHẾT từ khóa chạy:<br/>` +
+          au.conflicts.map(c => `• <code>${esc(c.negative)}</code> chặn <b>${c.blocked_count}</b> từ khóa (${esc(c.blocked_positives.slice(0, 4).join(', '))})`).join('<br/>') +
+          `</div>`;
+      } else {
+        out.innerHTML = `<div style="background:var(--emerald-bg); border:1px solid var(--emerald-border); color:var(--emerald-fg); padding:8px 10px; border-radius:6px; font-weight:600;">✅ An toàn tuyệt đối (0 xung đột): Tất cả ${au.safe_negatives.length} từ phủ định đều không chạm vào từ khóa chính!</div>`;
+      }
+    }
+
+    function downloadTop1Csv() {
+      const cid = document.getElementById('top1CandidateSelect')?.value || '0';
+      const currency = document.getElementById('top1CurrencySelect')?.value || 'SGD';
+      window.location.href = `/api/top1-export-csv?candidate_id=${encodeURIComponent(cid)}&currency=${encodeURIComponent(currency)}`;
+      toast('Đang tải file CSV chuẩn Google Ads Editor & đồng bộ sang D:\\7. Nghiên cứu + chạy GG Drop\\');
+    }
+    function downloadTop1Gmc() {
+      const cid = document.getElementById('top1CandidateSelect')?.value || '0';
+      window.location.href = `/api/top1-export-gmc?candidate_id=${encodeURIComponent(cid)}`;
+      toast('Đang tải file Feed Google Merchant Center (.tsv)');
+    }
+    function downloadTop1Script() {
+      window.location.href = '/api/top1-script';
+      toast('Đang tải Google Ads Script Top1_Guardian_AutoShield.js');
+    }
+    function downloadTop1Pixel() {
+      window.location.href = '/api/top1-shopify-pixel';
+      toast('Đang tải mã Shopify Custom Pixel shopify_purchase_pixel_3843228893.js');
+    }
+
+    initTheme();
+    calcPnl();
+    loadCandidates();
+  </script>
+</body>
+</html>

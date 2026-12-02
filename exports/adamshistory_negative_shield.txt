@@ -1,0 +1,46 @@
+# ===========================================================================
+# SAFE NEGATIVE KEYWORD SHIELD (100% ZERO-CONFLICT VERIFIED — PLANMASTER V2)
+# Account: 384-322-8893 | Domain: adamshistory.us
+# Removed Toxic Negatives (NEVER ADD THESE AS PHRASE NEGATIVES):
+#   "map of history", "chart of history", "synchronological", "book of history", "review", "reviews", "gift", "gifts", "adam to", "old testament"
+# ===========================================================================
+
+"free"
+"pdf"
+"download"
+"printable"
+"online"
+"archive.org"
+"wikipedia"
+"wikimedia"
+"reddit"
+"ebay"
+"used"
+"coupon"
+"discount code"
+"john adams"
+"john quincy adams"
+"abigail adams"
+"samuel adams"
+"bryan adams"
+"ansel adams"
+"patch adams"
+"addams family"
+"adams family"
+"lds"
+"mormon"
+"catholic"
+"jeff cavins"
+"great adventure"
+"rose publishing"
+"answers in genesis"
+"lost world museum"
+"how old was adam"
+"when did"
+"when was"
+"what is"
+[adam and eve]
+[map of adam]
+[timeline of adam]
+[bible]
+[history]

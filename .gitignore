@@ -1,0 +1,22 @@
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Environment & credentials (never commit live secrets)
+.env
+.env.*
+*.pem
+*.key
+
+# Unused 0-byte root placeholder (runtime DB is data/hunter_master.db)
+/hunter_master.db
+
+# Temp / OS / editor artifacts
+*.tmp
+*.bak
+*.log
+.DS_Store
+Thumbs.db
